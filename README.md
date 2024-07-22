@@ -57,6 +57,8 @@ Recommended environment:
 git clone https://github.com/Maherbendhaher/MRCsurveyfront.git
 ```
 
+**Quick Start**
+
 1) Install with npm:
 ```
 npm install
