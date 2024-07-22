@@ -53,9 +53,9 @@ Recommended environment:
     npm js 10+
 
 **Clone the repository**
-   ```sh
+```sh
    git clone https://github.com/Maherbendhaher/MRCsurveyfront.git
-
+```
 
 1) Install with npm:
 ```
