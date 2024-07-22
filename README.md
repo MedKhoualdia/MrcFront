@@ -57,20 +57,19 @@ Recommended environment:
    git clone https://github.com/Maherbendhaher/MRCsurveyfront.git
 
 
-##### 1) Install with npm:
-   ```sh
+1) Install with npm:
+
    npm install
 
-##### 2) Install with yarn:
-   ```sh   
+2) Install with yarn:
    yarn install
 
-##### 3. Start
+3. Start
 Once npm/yarn install is done now you an run the app.
-   ```sh
+
    ng serve -o
 
 Or
-   ```sh
+
    npm start
    yarn start
