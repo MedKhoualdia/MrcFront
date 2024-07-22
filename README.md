@@ -53,24 +53,24 @@ Recommended environment:
     npm js 10+
 
 **Clone the repository**
-```sh
-   git clone https://github.com/Maherbendhaher/MRCsurveyfront.git
+```
+git clone https://github.com/Maherbendhaher/MRCsurveyfront.git
 ```
 
 1) Install with npm:
 ```
-   npm install
+npm install
 ```
 2) Install with yarn:
 ```
-   yarn install
+yarn install
 ```
 3. Start
 Once npm/yarn install is done now you an run the app.
 ```
-   ng serve -o
+ng serve -o
 ```
 Or
 ```
-   npm start
-   yarn start
+npm start
+yarn start
