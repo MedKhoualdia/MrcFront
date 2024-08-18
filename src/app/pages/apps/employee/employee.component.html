@@ -1,3 +1,4 @@
+<!-- employee.component.html -->
 <mat-card class="cardWithShadow">
   <mat-card-content class="p-24">
     <div class="row justify-content-between">
@@ -14,7 +15,7 @@
         </mat-form-field>
       </div>
       <div class="col-lg-4 d-flex align-items-center justify-content-end">
-        <button mat-flat-button (click)="openDialog('Add', {})" color="primary">
+        <button mat-flat-button (click)="openDialog('Add')" color="primary">
           Add Employee
         </button>
       </div>
@@ -36,14 +37,14 @@
             <div class="d-flex align-items-center">
               <img
                 class="rounded-circle"
-                [src]="element.imagePath"
+                [src]="'data:image/jpeg;base64,'+element.profileImage"
                 width="40"
               />
               <div class="m-l-16">
                 <p class="f-w-600 mat-subtitle-1 f-s-16 m-t-0">
-                  {{ element.Name }}
+                  {{ element.firstName }} {{ element.lastName }}
                 </p>
-                <small class="mat-body-1 f-s-14">{{ element.Position }}</small>
+                <small class="mat-body-1 f-s-14">{{ element.username }}</small>
               </div>
             </div>
           </td>
@@ -53,7 +54,7 @@
           <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
             Email
           </th>
-          <td mat-cell *matCellDef="let element" class="f-s-14">{{ element.Email }}</td>
+          <td mat-cell *matCellDef="let element" class="f-s-14">{{ element.email }}</td>
         </ng-container>
 
         <ng-container matColumnDef="mobile">
@@ -61,8 +62,13 @@
             Mobile
           </th>
           <td mat-cell *matCellDef="let element" class="f-s-14">
-            {{ element.Mobile }}
+            {{ element.phoneNumber }}
           </td>
+        </ng-container>
+
+        <ng-container matColumnDef="company">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Company</th>
+          <td mat-cell *matCellDef="let element" class="f-s-14">{{ element.companyName }}</td>
         </ng-container>
 
         <ng-container matColumnDef="date of joining">
@@ -70,25 +76,25 @@
             Date of Joining
           </th>
           <td mat-cell *matCellDef="let element" class="f-s-14">
-            {{ element.DateOfJoining | date : "fullDate" }}
+            {{ element.dateOfJoining | date : "fullDate" }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="salary">
           <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
-            Salary
+            Role
           </th>
           <td mat-cell *matCellDef="let element" class="f-s-14">
-            {{ element.Salary }}
+            {{ element.role }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="projects">
           <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
-            Projects
+            Department
           </th>
           <td mat-cell *matCellDef="let element" class="f-s-14">
-            {{ element.Projects }}
+            {{ element.projects }}
           </td>
         </ng-container>
 
@@ -98,12 +104,12 @@
           </th>
           <td mat-cell *matCellDef="let element" class="action-link">
             <a
-              (click)="openDialog('Update', element)"
+              (click)="openDialog('Update',element)"
               class="m-r-10 cursor-pointer"
-              ><i-tabler name="edit" class="icon-18"></i-tabler
+            ><i-tabler name="edit" class="icon-18"></i-tabler
             ></a>
             <a
-              (click)="openDialog('Delete', element)"
+              (click)="openDialog('Delete',element)"
               class="m-r-10 cursor-pointer"
             >
               <i-tabler name="trash" class="icon-18"></i-tabler>

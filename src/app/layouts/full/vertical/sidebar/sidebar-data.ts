@@ -23,6 +23,11 @@ export const navItems: NavItem[] = [
     route: 'theme-pages/pricing',
   },
   {
+    displayName: 'Employee',
+    iconName: 'brand-ctemplar',
+    route: 'apps/employee',
+  },
+  {
     displayName: 'Chat',
     iconName: 'message-2',
     route: 'apps/chat',
@@ -46,11 +51,6 @@ export const navItems: NavItem[] = [
     displayName: 'Courses',
     iconName: 'certificate',
     route: 'apps/courses',
-  },
-  {
-    displayName: 'Employee',
-    iconName: 'brand-ctemplar',
-    route: 'apps/employee',
   },
   {
     displayName: 'Notes',
