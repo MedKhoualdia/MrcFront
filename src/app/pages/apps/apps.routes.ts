@@ -19,11 +19,22 @@ import { AppInvoiceListComponent } from './invoice/invoice-list/invoice-list.com
 import { AppAddInvoiceComponent } from './invoice/add-invoice/add-invoice.component';
 import { AppInvoiceViewComponent } from './invoice/invoice-view/invoice-view.component';
 import { AppEditInvoiceComponent } from './invoice/edit-invoice/edit-invoice.component';
-
+import { AppHRComponent } from './hr/hr.component';
 export const AppsRoutes: Routes = [
   {
     path: '',
     children: [
+      {
+        path: 'hr',
+        component: AppHRComponent,
+        data: {
+          title: 'HR Management',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'HR Management' },
+          ],
+        },
+      },
       {
         path: 'chat',
         component: AppChatComponent,

@@ -10,12 +10,17 @@ export const navItems: NavItem[] = [
     route: '/dashboards/dashboard1',
   },
   {
-    displayName: 'eCommerce',
-    iconName: 'shopping-cart',
-    route: '/dashboards/dashboard2',
+    navCap: 'Apps',
   },
   {
-    navCap: 'Apps',
+    displayName: 'HR Subscriptions',
+    iconName: 'users',
+    route: 'apps/hr',
+  },
+  {
+    displayName: 'Subscriptions',
+    iconName: 'currency-dollar',
+    route: 'theme-pages/pricing',
   },
   {
     displayName: 'Chat',
@@ -102,11 +107,7 @@ export const navItems: NavItem[] = [
     iconName: 'git-merge',
     route: 'theme-pages/treeview',
   },
-  {
-    displayName: 'Pricing',
-    iconName: 'currency-dollar',
-    route: 'theme-pages/pricing',
-  },
+
   {
     displayName: 'Account Setting',
     iconName: 'user-circle',

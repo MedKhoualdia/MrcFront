@@ -27,6 +27,7 @@ export const navItems: NavItem[] = [
     route: 'apps',
     ddType: '',
     children: [
+
       {
         displayName: 'Chat',
         iconName: 'point',

@@ -1,0 +1,29 @@
+<h2 mat-dialog-title class="f-w-500 m-b-24"><strong>Select Subscription</strong></h2>
+
+<mat-dialog-content style="max-width: 600px;">
+  <div class="row">
+    <div class="col-lg-12">
+      <mat-list role="list">
+        @for (subscription of subscriptions; track subscription.id) {
+          <mat-list-item role="listitem">
+            <mat-radio-button
+              [checked]="selectedSubscription?.id === subscription.id"
+              (change)="selectSubscription(subscription)"
+            >
+              {{ subscription.planName }} - ${{ subscription.price }} / {{ subscription.duration }} months
+            </mat-radio-button>
+          </mat-list-item>
+        }
+      </mat-list>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end m-t-16">
+    <button mat-flat-button color="primary" (click)="assignSubscription()" [disabled]="!selectedSubscription">
+      Assign
+    </button>
+    <button mat-stroked-button color="warn" class="m-l-8" (click)="closeDialog()">
+      Cancel
+    </button>
+  </div>
+</mat-dialog-content>
