@@ -10,6 +10,11 @@ export const navItems: NavItem[] = [
     route: '/dashboards/dashboard1',
   },
   {
+    displayName: 'Company',
+    iconName: 'building-warehouse',
+    route: '/apps/company',
+  },
+  {
     navCap: 'Apps',
   },
   {
@@ -28,6 +33,11 @@ export const navItems: NavItem[] = [
     route: 'apps/employee',
   },
   {
+    displayName: 'Contacts',
+    iconName: 'phone',
+    route: 'apps/contacts',
+  },
+  {
     displayName: 'Chat',
     iconName: 'message-2',
     route: 'apps/chat',
@@ -42,11 +52,7 @@ export const navItems: NavItem[] = [
     iconName: 'mail',
     route: 'apps/email/inbox',
   },
-  {
-    displayName: 'Contacts',
-    iconName: 'phone',
-    route: 'apps/contacts',
-  },
+
   {
     displayName: 'Courses',
     iconName: 'certificate',

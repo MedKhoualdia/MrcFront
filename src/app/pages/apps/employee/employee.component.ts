@@ -39,6 +39,7 @@ export class AppEmployeeComponent implements AfterViewInit, OnInit {
     'projects',
     'action',
   ];
+
   dataSource = new MatTableDataSource<Employee>();
 
   constructor(
@@ -146,7 +147,7 @@ export class AppEmployeeComponent implements AfterViewInit, OnInit {
 export class AppEmployeeDialogContentComponent {
   action: string;
   local_data: any;
-
+  roles = ['STOCK_MANAGER', 'PRODUCT_MANAGER', 'SALES_MANAGER'];
   constructor(
     public dialogRef: MatDialogRef<AppEmployeeDialogContentComponent>,
     @Inject(MAT_DIALOG_DATA) @Optional() public data: any
@@ -157,7 +158,8 @@ export class AppEmployeeDialogContentComponent {
         firstName: data?.employee?.user?.firstName || '',
         lastName: data?.employee?.user?.lastName || '',
         email: data?.employee?.user?.email || '',
-        phoneNumber: data?.employee?.user?.phoneNumber || ''
+        phoneNumber: data?.employee?.user?.phoneNumber || '',
+        role: data?.employee?.user?.role || ''
       }
     };
 
@@ -183,7 +185,9 @@ export class AppEmployeeDialogContentComponent {
     const reader = new FileReader();
     reader.readAsDataURL(event.target.files[0]);
     reader.onload = () => {
-      this.local_data.user.profileImage = reader.result as string;
+      const base64String = (reader.result as string).replace(/^data:image\/[a-z]+;base64,/, '');
+      this.local_data.user.profileImage = base64String;
     };
   }
+
 }

@@ -20,6 +20,7 @@ import { AppAddInvoiceComponent } from './invoice/add-invoice/add-invoice.compon
 import { AppInvoiceViewComponent } from './invoice/invoice-view/invoice-view.component';
 import { AppEditInvoiceComponent } from './invoice/edit-invoice/edit-invoice.component';
 import { AppHRComponent } from './hr/hr.component';
+import {CompanyComponent} from "./company/company.component";
 export const AppsRoutes: Routes = [
   {
     path: '',
@@ -35,6 +36,18 @@ export const AppsRoutes: Routes = [
           ],
         },
       },
+      {
+        path: 'company',
+        component: CompanyComponent,
+        data: {
+          title: 'Company Details',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'Company Details' },
+          ],
+        },
+      },
+
       {
         path: 'chat',
         component: AppChatComponent,

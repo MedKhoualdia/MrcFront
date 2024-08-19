@@ -1,0 +1,112 @@
+<div class="row">
+  <!-- Company Logo -->
+  <div class="col-lg-4">
+    <mat-card class="cardWithShadow theme-card">
+      <mat-card-header>
+        <mat-card-title class="m-b-0">Company Logo</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="text-center">
+        <img [src]="logoPreview || 'https://tbs-marketing.com/wp-content/uploads/2022/11/Logo.jpg'"
+             alt="Company Logo"
+             class="w-100 m-b-16"
+             (click)="fileInput.click()"
+             style="cursor: pointer;" />
+        <input type="file" accept="image/*" (change)="onFileSelected($event)" #fileInput style="display: none;" />
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Company Details Form -->
+  <div class="col-lg-8">
+    <mat-card class="cardWithShadow theme-card">
+      <mat-card-header>
+        <mat-card-title class="m-b-0">Fill in your company details</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="b-t-1">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <!-- Company Name -->
+          <div class="row">
+            <div class="col-sm-4 d-flex align-items-center">
+              <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Company</mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="ACME Inc." formControlName="name" />
+                <mat-icon matPrefix class="op-5">
+                  <i-tabler name="building-arch" class="icon-20 d-flex"></i-tabler>
+                </mat-icon>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="row">
+            <div class="col-sm-4 d-flex align-items-center">
+              <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Email</mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="john.deo@example.com" type="email" formControlName="email" />
+                <mat-icon matPrefix class="op-5">
+                  <i-tabler name="mail" class="icon-20 d-flex"></i-tabler>
+                </mat-icon>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="row">
+            <div class="col-sm-4 d-flex align-items-center">
+              <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Phone No</mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="123 4561 123" formControlName="phoneNumber" />
+                <mat-icon matPrefix class="op-5">
+                  <i-tabler name="phone" class="icon-20 d-flex"></i-tabler>
+                </mat-icon>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Website -->
+          <div class="row">
+            <div class="col-sm-4 d-flex align-items-center">
+              <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Website</mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="example.com" formControlName="website" />
+                <mat-icon matPrefix class="op-5">
+                  <i-tabler name="world-www" class="icon-20 d-flex"></i-tabler>
+                </mat-icon>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="row">
+            <div class="col-sm-4 d-flex align-items-center">
+              <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Description</mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <textarea rows="5" matInput placeholder="Describe your company in few words" formControlName="description"></textarea>
+                <mat-icon matPrefix class="op-5">
+                  <i-tabler name="message-2" class="icon-20 d-flex"></i-tabler>
+                </mat-icon>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Save Button -->
+          <div class="row justify-content-end">
+            <div class="col-sm-8">
+              <button mat-flat-button color="primary" type="submit">Save</button>
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
