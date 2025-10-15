@@ -1,0 +1,317 @@
+<div class="hr-presence-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="title-icon">analytics</mat-icon>
+        HR Presence Management Dashboard
+      </mat-card-title>
+      <mat-card-subtitle>Monitor and analyze employee attendance and presence</mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <div class="stat-content">
+        <mat-icon class="stat-icon total">list</mat-icon>
+        <div class="stat-details">
+          <span class="stat-value">{{ totalLogs }}</span>
+          <span class="stat-label">Total Logs</span>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-content">
+        <mat-icon class="stat-icon check-in">login</mat-icon>
+        <div class="stat-details">
+          <span class="stat-value">{{ totalCheckIns }}</span>
+          <span class="stat-label">Check-ins</span>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-content">
+        <mat-icon class="stat-icon check-out">logout</mat-icon>
+        <div class="stat-details">
+          <span class="stat-value">{{ totalCheckOuts }}</span>
+          <span class="stat-label">Check-outs</span>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-content">
+        <mat-icon class="stat-icon employees">people</mat-icon>
+        <div class="stat-details">
+          <span class="stat-value">{{ uniqueEmployees }}</span>
+          <span class="stat-label">Unique Employees</span>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Filters -->
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <form [formGroup]="filterForm" class="filters-form">
+        <div class="filter-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Period</mat-label>
+            <mat-select formControlName="period">
+              <mat-option value="today">Today</mat-option>
+              <mat-option value="yesterday">Yesterday</mat-option>
+              <mat-option value="week">Last Week</mat-option>
+              <mat-option value="month">Last Month</mat-option>
+            </mat-select>
+            <mat-icon matPrefix>calendar_today</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Employee ID</mat-label>
+            <input matInput formControlName="employeeId" placeholder="e.g., EMP001">
+            <mat-icon matPrefix>badge</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <input matInput formControlName="department" placeholder="e.g., Engineering">
+            <mat-icon matPrefix>business</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="filter-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput type="date" formControlName="startDate">
+            <mat-icon matPrefix>date_range</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput type="date" formControlName="endDate">
+            <mat-icon matPrefix>date_range</mat-icon>
+          </mat-form-field>
+
+          <div class="filter-actions">
+            <button mat-raised-button color="primary" (click)="applyFilters()" [disabled]="isLoading">
+              <mat-icon>search</mat-icon>
+              Apply Filters
+            </button>
+            <button mat-button (click)="resetFilters()" [disabled]="isLoading">
+              <mat-icon>refresh</mat-icon>
+              Reset
+            </button>
+            <button mat-button (click)="exportToCSV()" [disabled]="isLoading || dataSource.data.length === 0">
+              <mat-icon>download</mat-icon>
+              Export CSV
+            </button>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Department Summary -->
+  <mat-card class="department-card" *ngIf="departmentChartData.length > 0">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>business</mat-icon>
+        Department Summary
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="department-grid">
+        <div class="department-item" *ngFor="let dept of departmentChartData">
+          <div class="department-header">
+            <h3>{{ dept.name }}</h3>
+          </div>
+          <div class="department-stats">
+            <div class="dept-stat">
+              <span class="label">Total Logs:</span>
+              <span class="value">{{ dept.totalLogs }}</span>
+            </div>
+            <div class="dept-stat">
+              <span class="label">Check-ins:</span>
+              <span class="value check-in">{{ dept.checkIns }}</span>
+            </div>
+            <div class="dept-stat">
+              <span class="label">Check-outs:</span>
+              <span class="value check-out">{{ dept.checkOuts }}</span>
+            </div>
+            <div class="dept-stat">
+              <span class="label">Employees:</span>
+              <span class="value">{{ dept.uniqueEmployees }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Presence Logs Table -->
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>list</mat-icon>
+        Presence Logs
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort class="presence-table">
+          
+          <!-- Timestamp Column -->
+          <ng-container matColumnDef="timestamp">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Timestamp</th>
+            <td mat-cell *matCellDef="let log">{{ log.timestamp | date:'medium' }}</td>
+          </ng-container>
+
+          <!-- Employee ID Column -->
+          <ng-container matColumnDef="employeeId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Employee ID</th>
+            <td mat-cell *matCellDef="let log">
+              <a class="employee-link" (click)="viewEmployeeDetails(log.employeeId)">
+                {{ log.employeeId }}
+              </a>
+            </td>
+          </ng-container>
+
+          <!-- Employee Name Column -->
+          <ng-container matColumnDef="employeeName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Employee Name</th>
+            <td mat-cell *matCellDef="let log">{{ log.employeeName }}</td>
+          </ng-container>
+
+          <!-- Department Column -->
+          <ng-container matColumnDef="department">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+            <td mat-cell *matCellDef="let log">
+              <span class="department-badge">{{ log.department }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Log Type Column -->
+          <ng-container matColumnDef="logType">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Log Type</th>
+            <td mat-cell *matCellDef="let log">
+              <span class="log-type-badge" [ngClass]="getLogTypeClass(log.logType)">
+                <mat-icon>{{ getLogTypeIcon(log.logType) }}</mat-icon>
+                {{ log.logType === 'CHECK_IN' ? 'CHECK-IN' : 'CHECK-OUT' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Confidence Column -->
+          <ng-container matColumnDef="confidence">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Confidence</th>
+            <td mat-cell *matCellDef="let log">
+              <span class="confidence-badge" [ngClass]="getConfidenceClass(log.confidence)">
+                {{ log.confidence }}%
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Location Column -->
+          <ng-container matColumnDef="location">
+            <th mat-header-cell *matHeaderCellDef>Location</th>
+            <td mat-cell *matCellDef="let log">{{ log.location || 'N/A' }}</td>
+          </ng-container>
+
+          <!-- Device ID Column -->
+          <ng-container matColumnDef="deviceId">
+            <th mat-header-cell *matHeaderCellDef>Device ID</th>
+            <td mat-cell *matCellDef="let log">{{ log.deviceId || 'N/A' }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+      </div>
+
+      <div class="no-data" *ngIf="!isLoading && dataSource.data.length === 0">
+        <mat-icon>inbox</mat-icon>
+        <p>No presence logs found</p>
+      </div>
+
+      <div class="loading-overlay" *ngIf="isLoading">
+        <mat-spinner></mat-spinner>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Employee Details Dialog -->
+<div class="employee-details-overlay" *ngIf="showEmployeeDetails" (click)="closeEmployeeDetails()">
+  <mat-card class="employee-details-card" (click)="$event.stopPropagation()">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>person</mat-icon>
+        Employee Presence Details
+      </mat-card-title>
+      <button mat-icon-button (click)="closeEmployeeDetails()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-card-header>
+    
+    <mat-card-content *ngIf="selectedEmployee">
+      <div class="employee-info">
+        <h2>{{ selectedEmployee.employeeName }}</h2>
+        <p class="employee-meta">
+          <span><strong>Employee ID:</strong> {{ selectedEmployee.employeeNumber }}</span>
+          <span><strong>Department:</strong> {{ selectedEmployee.department }}</span>
+        </p>
+      </div>
+
+      <div class="employee-stats-grid">
+        <div class="employee-stat">
+          <mat-icon>list</mat-icon>
+          <div>
+            <span class="stat-value">{{ selectedEmployee.totalLogs }}</span>
+            <span class="stat-label">Total Logs</span>
+          </div>
+        </div>
+        <div class="employee-stat">
+          <mat-icon>schedule</mat-icon>
+          <div>
+            <span class="stat-value">{{ selectedEmployee.totalHours | number:'1.1-1' }}h</span>
+            <span class="stat-label">Total Hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="employee-logs-table">
+        <h3>Recent Logs</h3>
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Type</th>
+              <th>Confidence</th>
+              <th>Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let log of selectedEmployee.logs">
+              <td>{{ log.timestamp | date:'medium' }}</td>
+              <td>
+                <span class="log-type-badge" [ngClass]="getLogTypeClass(log.logType)">
+                  {{ log.logType === 'CHECK_IN' ? 'CHECK-IN' : 'CHECK-OUT' }}
+                </span>
+              </td>
+              <td>
+                <span class="confidence-badge" [ngClass]="getConfidenceClass(log.confidence)">
+                  {{ log.confidence }}%
+                </span>
+              </td>
+              <td>{{ log.location || 'N/A' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

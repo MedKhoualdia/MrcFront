@@ -1,0 +1,98 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>
+      <mat-icon>description</mat-icon>
+      CV Details
+    </h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <div class="cv-details">
+      <!-- Basic Information Only -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>CV Details</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="info-grid">
+            <!-- Recruitment CV (shows candidate info) -->
+            <ng-container *ngIf="!isEmployeeCV && recruitmentCV">
+              <div class="info-item">
+                <label>Candidate Name:</label>
+                <span>{{ recruitmentCV.candidateName || 'N/A' }}</span>
+              </div>
+              <div class="info-item">
+                <label>Email:</label>
+                <span>{{ recruitmentCV.email || 'N/A' }}</span>
+              </div>
+              <div class="info-item">
+                <label>File Name:</label>
+                <span>{{ recruitmentCV.fileName }}</span>
+              </div>
+              <div class="info-item">
+                <label>Upload Date:</label>
+                <span>{{ recruitmentCV.uploadDate | date:'medium' }}</span>
+              </div>
+              <div class="info-item" *ngIf="recruitmentCV.lastUpdated">
+                <label>Last Updated:</label>
+                <span>{{ recruitmentCV.lastUpdated | date:'medium' }}</span>
+              </div>
+              <div class="info-item">
+                <label>Status:</label>
+                <mat-chip [color]="recruitmentCV.status === 'ACTIVE' ? 'primary' : 'warn'" selected>
+                  {{ recruitmentCV.status || 'PENDING' }}
+                </mat-chip>
+              </div>
+              <div class="info-item" *ngIf="recruitmentCV.relevanceScore">
+                <label>Relevance Score:</label>
+                <span>{{ recruitmentCV.relevanceScore }}%</span>
+              </div>
+            </ng-container>
+
+            <!-- Employee CV specific -->
+            <ng-container *ngIf="isEmployeeCV && employeeCV">
+              <div class="info-item">
+                <label>Employee:</label>
+                <span>{{ employeeCV.employee?.firstName }} {{ employeeCV.employee?.lastName }}</span>
+              </div>
+              <div class="info-item">
+                <label>Email:</label>
+                <span>{{ employeeCV.employee?.email }}</span>
+              </div>
+              <div class="info-item">
+                <label>File Name:</label>
+                <span>{{ employeeCV.fileName }}</span>
+              </div>
+              <div class="info-item">
+                <label>Upload Date:</label>
+                <span>{{ employeeCV.uploadDate | date:'medium' }}</span>
+              </div>
+              <div class="info-item" *ngIf="employeeCV.lastUpdated">
+                <label>Last Updated:</label>
+                <span>{{ employeeCV.lastUpdated | date:'medium' }}</span>
+              </div>
+              <div class="info-item">
+                <label>Status:</label>
+                <mat-chip [color]="employeeCV.status === 'ACTIVE' ? 'primary' : employeeCV.status === 'INACTIVE' ? 'warn' : 'accent'" selected>
+                  {{ employeeCV.status }}
+                </mat-chip>
+              </div>
+              <div class="info-item" *ngIf="employeeCV.relevanceScore">
+                <label>Relevance Score:</label>
+                <span>{{ employeeCV.relevanceScore }}%</span>
+              </div>
+            </ng-container>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="close()">Close</button>
+    <button mat-raised-button color="primary">View Full CV</button>
+  </mat-dialog-actions>
+</div>

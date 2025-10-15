@@ -1,0 +1,218 @@
+<mat-card class="presence-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon class="title-icon">fingerprint</mat-icon>
+      Face Recognition Presence System
+    </mat-card-title>
+    <mat-card-subtitle>Automated Check-in/Check-out with Face Verification</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <mat-tab-group animationDuration="300ms">
+      
+      <!-- TAB 1: Face Scan for Check-in/Check-out -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon class="tab-icon">camera_alt</mat-icon>
+          Scan Face
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="scan-section">
+            <form [formGroup]="presenceForm" class="presence-form">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Employee ID</mat-label>
+                <input matInput formControlName="employeeId" placeholder="e.g., EMP001" type="text">
+                <mat-icon matPrefix>badge</mat-icon>
+                <mat-hint>Enter your employee number</mat-hint>
+                <mat-error *ngIf="presenceForm.get('employeeId')?.hasError('required')">
+                  Employee ID is required
+                </mat-error>
+                <mat-error *ngIf="presenceForm.get('employeeId')?.hasError('minlength')">
+                  Employee ID must be at least 3 characters
+                </mat-error>
+              </mat-form-field>
+
+              <div class="capture-section">
+                <div class="capture-status" [ngClass]="captureStatus">
+                  <mat-icon *ngIf="captureStatus === 'idle'" class="status-icon">face</mat-icon>
+                  <mat-icon *ngIf="captureStatus === 'capturing'" class="status-icon capturing">camera</mat-icon>
+                  <mat-icon *ngIf="captureStatus === 'success'" class="status-icon success">check_circle</mat-icon>
+                  <mat-icon *ngIf="captureStatus === 'error'" class="status-icon error">error</mat-icon>
+                  
+                  <p class="status-text">
+                    <ng-container *ngIf="captureStatus === 'idle'">Ready to capture face</ng-container>
+                    <ng-container *ngIf="captureStatus === 'capturing'">Capturing face... Please wait</ng-container>
+                    <ng-container *ngIf="captureStatus === 'success'">Face captured successfully!</ng-container>
+                    <ng-container *ngIf="captureStatus === 'error'">Capture failed. Please try again</ng-container>
+                  </p>
+                </div>
+
+                <div class="image-preview" *ngIf="capturedImagePreview">
+                  <img [src]="capturedImagePreview" alt="Captured Face">
+                </div>
+
+                <div class="button-group">
+                  <button mat-raised-button color="primary" type="button" 
+                          (click)="startCapture()" 
+                          [disabled]="captureStatus === 'capturing' || isLoading">
+                    <mat-icon>camera_alt</mat-icon>
+                    {{ capturedImagePreview ? 'Recapture Face' : 'Capture Face' }}
+                  </button>
+
+                  <button mat-raised-button color="accent" type="button"
+                          (click)="scanPresence()"
+                          [disabled]="!capturedImagePreview || presenceForm.invalid || isLoading">
+                    <mat-icon>fingerprint</mat-icon>
+                    {{ isLoading ? 'Scanning...' : 'Scan & Log Presence' }}
+                  </button>
+
+                  <button mat-button type="button" (click)="resetScan()" [disabled]="isLoading">
+                    <mat-icon>refresh</mat-icon>
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Scan Result -->
+            <mat-card class="result-card" *ngIf="showScanResult && scanResult" 
+                      [ngClass]="scanResult.verified ? 'success' : 'error'">
+              <mat-card-header>
+                <mat-icon class="result-icon">
+                  {{ scanResult.verified ? 'check_circle' : 'cancel' }}
+                </mat-icon>
+                <mat-card-title>{{ scanResult.message }}</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="result-details">
+                  <div class="result-item">
+                    <span class="label">Action:</span>
+                    <span class="value" [class.check-in]="scanResult.logType === 'CHECK_IN'"
+                          [class.check-out]="scanResult.logType === 'CHECK_OUT'">
+                      {{ scanResult.logType === 'CHECK_IN' ? 'CHECK-IN' : 'CHECK-OUT' }}
+                    </span>
+                  </div>
+                  <div class="result-item">
+                    <span class="label">Employee:</span>
+                    <span class="value">{{ scanResult.employeeName }}</span>
+                  </div>
+                  <div class="result-item">
+                    <span class="label">Employee Number:</span>
+                    <span class="value">{{ scanResult.employeeNumber }}</span>
+                  </div>
+                  <div class="result-item">
+                    <span class="label">Timestamp:</span>
+                    <span class="value">{{ scanResult.timestamp | date:'medium' }}</span>
+                  </div>
+                  <div class="result-item">
+                    <span class="label">Confidence:</span>
+                    <span class="value confidence" [class.high]="scanResult.confidence >= 90">
+                      {{ scanResult.confidence }}%
+                    </span>
+                  </div>
+                  <div class="result-item">
+                    <span class="label">Log ID:</span>
+                    <span class="value">#{{ scanResult.presenceLogId }}</span>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- TAB 2: Check Status -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon class="tab-icon">info</mat-icon>
+          Check Status
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="status-section">
+            <form [formGroup]="statusForm" class="status-form">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Employee ID</mat-label>
+                <input matInput formControlName="employeeId" placeholder="e.g., EMP001" type="text">
+                <mat-icon matPrefix>badge</mat-icon>
+                <mat-hint>Enter employee number to check status</mat-hint>
+                <mat-error *ngIf="statusForm.get('employeeId')?.hasError('required')">
+                  Employee ID is required
+                </mat-error>
+                <mat-error *ngIf="statusForm.get('employeeId')?.hasError('minlength')">
+                  Employee ID must be at least 3 characters
+                </mat-error>
+              </mat-form-field>
+
+              <div class="button-group">
+                <button mat-raised-button color="primary" type="button"
+                        (click)="checkStatus()"
+                        [disabled]="statusForm.invalid || isLoading">
+                  <mat-icon>search</mat-icon>
+                  {{ isLoading ? 'Checking...' : 'Check Status' }}
+                </button>
+
+                <button mat-button type="button" (click)="resetStatus()" [disabled]="isLoading">
+                  <mat-icon>refresh</mat-icon>
+                  Reset
+                </button>
+              </div>
+            </form>
+
+            <!-- Status Result -->
+            <mat-card class="status-result-card" *ngIf="showStatusResult && presenceStatus">
+              <mat-card-header [ngClass]="getStatusClass()">
+                <mat-icon class="status-icon-large">{{ getStatusIcon() }}</mat-icon>
+                <mat-card-title>{{ presenceStatus.employeeName }}</mat-card-title>
+                <mat-card-subtitle>{{ presenceStatus.employeeNumber }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="status-badge" [ngClass]="getStatusClass()">
+                  <mat-icon>{{ getStatusIcon() }}</mat-icon>
+                  {{ getStatusText() }}
+                </div>
+
+                <mat-list class="status-details">
+                  <mat-list-item>
+                    <mat-icon matListItemIcon>login</mat-icon>
+                    <div matListItemTitle>Last Check-in</div>
+                    <div matListItemLine>
+                      {{ presenceStatus.lastCheckInTime ? (presenceStatus.lastCheckInTime | date:'medium') : 'Not checked in today' }}
+                    </div>
+                  </mat-list-item>
+
+                  <mat-list-item>
+                    <mat-icon matListItemIcon>logout</mat-icon>
+                    <div matListItemTitle>Last Check-out</div>
+                    <div matListItemLine>
+                      {{ presenceStatus.lastCheckOutTime ? (presenceStatus.lastCheckOutTime | date:'medium') : 'No check-out today' }}
+                    </div>
+                  </mat-list-item>
+
+                  <mat-list-item>
+                    <mat-icon matListItemIcon>event</mat-icon>
+                    <div matListItemTitle>Total Logs Today</div>
+                    <div matListItemLine>{{ presenceStatus.totalLogsToday }}</div>
+                  </mat-list-item>
+
+                  <mat-list-item>
+                    <mat-icon matListItemIcon>face</mat-icon>
+                    <div matListItemTitle>Face Registration</div>
+                    <div matListItemLine>
+                      <span [class.success-text]="presenceStatus.hasFaceRegistered"
+                            [class.error-text]="!presenceStatus.hasFaceRegistered">
+                        {{ presenceStatus.hasFaceRegistered ? 'Registered ✓' : 'Not Registered ✗' }}
+                      </span>
+                    </div>
+                  </mat-list-item>
+                </mat-list>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </mat-card-content>
+</mat-card>

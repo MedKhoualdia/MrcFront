@@ -18,6 +18,36 @@ export const navItems: NavItem[] = [
     navCap: 'Apps',
   },
   {
+    displayName: 'HR CV Management',
+    iconName: 'folder-search',
+    route: '/apps/hr-cv-search',
+  },
+  {
+    displayName: 'AI Recruitment',
+    iconName: 'brain',
+    route: '/apps/hr-recruitment-dashboard',
+  },
+  {
+    displayName: 'Employee Registration',
+    iconName: 'user-plus',
+    route: '/apps/employee-registration',
+  },
+  {
+    displayName: 'Biometric Verification',
+    iconName: 'fingerprint',
+    route: '/apps/biometric-verification',
+  },
+  {
+    displayName: 'Presence Check',
+    iconName: 'clock-check',
+    route: '/apps/presence-check',
+  },
+  {
+    displayName: 'HR Presence Dashboard',
+    iconName: 'chart-bar',
+    route: '/apps/hr-presence-dashboard',
+  },
+  {
     displayName: 'HR Subscriptions',
     iconName: 'users',
     route: 'apps/hr',

@@ -1,0 +1,96 @@
+<div class="employee-dashboard" *ngIf="!isLoading">
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <div mat-card-avatar class="avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+      <mat-card-title>{{ employee?.firstName }} {{ employee?.lastName }}</mat-card-title>
+      <mat-card-subtitle>{{ employee?.position || employee?.department }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Email:</label>
+          <span>{{ employee?.email }}</span>
+        </div>
+        <div class="info-item">
+          <label>Employee #:</label>
+          <span>{{ employee?.employeeNumber }}</span>
+        </div>
+        <div class="info-item">
+          <label>Department:</label>
+          <span>{{ employee?.department }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="stats-row">
+    <mat-card>
+      <mat-card-content>
+        <mat-icon [color]="employeeCV ? 'primary' : 'warn'">description</mat-icon>
+        <div>
+          <h3>CV Status</h3>
+          <p>{{ employeeCV ? 'Uploaded' : 'No CV' }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-content>
+        <mat-icon [color]="biometricProfiles.length > 0 ? 'primary' : 'warn'">fingerprint</mat-icon>
+        <div>
+          <h3>Biometric</h3>
+          <p>{{ biometricProfiles.length }} Profile(s)</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-content>
+        <mat-icon [color]="presenceStatus?.isCurrentlyPresent ? 'primary' : 'warn'">schedule</mat-icon>
+        <div>
+          <h3>Presence</h3>
+          <p>{{ presenceStatus?.currentStatus || 'N/A' }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card *ngIf="employeeCV" class="cv-card">
+    <mat-card-header>
+      <mat-card-title>CV Information</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>File:</strong> {{ employeeCV.fileName }}</p>
+      <p><strong>Status:</strong> <mat-chip [color]="'primary'">{{ employeeCV.status }}</mat-chip></p>
+      <div class="skills">
+        <h4>Skills:</h4>
+        <mat-chip-set>
+          <mat-chip *ngFor="let skill of extractSkills(employeeCV.extractedText)" color="accent">
+            {{ skill }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card *ngIf="cvStatistics" class="statistics-card">
+    <mat-card-header>
+      <mat-card-title>Combined Statistics</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="stats-grid">
+        <div><strong>Total Skills:</strong> {{ cvStatistics.totalSkillsFound }}</div>
+        <div><strong>Presence Logs:</strong> {{ cvStatistics.totalPresenceLogs }}</div>
+        <div><strong>Biometric Active:</strong> {{ cvStatistics.hasActiveBiometricProfile ? 'Yes' : 'No' }}</div>
+        <div><strong>Relevance Score:</strong> {{ cvStatistics.relevanceScore }}%</div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="loading" *ngIf="isLoading">
+  <mat-spinner></mat-spinner>
+  <p>Loading employee data...</p>
+</div>

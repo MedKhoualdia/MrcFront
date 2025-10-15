@@ -1,0 +1,459 @@
+.recruitment-dashboard {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-card {
+  margin-bottom: 24px;
+
+  .header-content {
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+
+  .stat-card {
+    mat-card-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+
+      mat-icon {
+        font-size: 40px;
+        width: 40px;
+        height: 40px;
+        color: #1976d2;
+      }
+
+      div {
+        h3 {
+          margin: 0;
+          font-size: 28px;
+          font-weight: 600;
+          color: #333;
+        }
+
+        p {
+          margin: 4px 0 0 0;
+          color: #666;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+.tabs-card {
+  .tab-content {
+    padding: 32px;
+    min-height: 600px;
+  }
+}
+
+.upload-form, .job-form {
+  max-width: 900px;
+  margin: 0 auto;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #333;
+  }
+
+  .description {
+    margin: 0 0 24px 0;
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+.drop-zone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fafafa;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: #1976d2;
+    background: #f5f9ff;
+  }
+
+  &.has-file {
+    border-color: #4caf50;
+    background: #f1f8f4;
+  }
+
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #999;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #333;
+  }
+
+  p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+.skills-section {
+  label {
+    display: block;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .skills-input {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+
+    .skill-chips {
+      flex: 1;
+      min-height: 48px;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #fafafa;
+    }
+  }
+
+  .skill-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+
+    .label {
+      font-size: 12px;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .skill-suggestion {
+      font-size: 12px;
+      padding: 4px 12px;
+      min-width: auto;
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.warning-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  background: #fff3e0;
+  border-radius: 4px;
+  color: #f57c00;
+  font-size: 14px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+
+    span {
+      color: #999;
+      font-size: 18px;
+      font-weight: 400;
+    }
+  }
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 16px;
+
+  p {
+    color: #666;
+    font-size: 16px;
+  }
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .candidate-card {
+    position: relative;
+    overflow: visible;
+
+    .rank-badge {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #757575;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 20px;
+      z-index: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+
+      &.rank-1 {
+        background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        color: #333;
+        
+        mat-icon {
+          display: block;
+          font-size: 30px;
+          width: 30px;
+          height: 30px;
+        }
+
+        span {
+          display: none;
+        }
+      }
+
+      &.rank-2 {
+        background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+        color: #333;
+      }
+
+      &.rank-3 {
+        background: linear-gradient(135deg, #cd7f32 0%, #daa06d 100%);
+        color: white;
+      }
+    }
+
+    mat-card-content {
+      padding: 24px 24px 24px 60px;
+
+      .candidate-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        .candidate-info {
+          flex: 1;
+
+          h3 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+          }
+
+          p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+          }
+        }
+
+        .match-score {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 16px;
+          border-radius: 8px;
+          min-width: 100px;
+
+          &.primary {
+            background: #e3f2fd;
+            color: #1976d2;
+          }
+
+          &.accent {
+            background: #f3e5f5;
+            color: #7b1fa2;
+          }
+
+          &.warn {
+            background: #ffebee;
+            color: #d32f2f;
+          }
+
+          mat-icon {
+            font-size: 32px;
+            width: 32px;
+            height: 32px;
+            margin-bottom: 4px;
+          }
+
+          .percentage {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1;
+          }
+
+          .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.8;
+          }
+        }
+      }
+
+      mat-divider {
+        margin: 20px 0;
+      }
+
+      .skills-section {
+        margin-bottom: 20px;
+
+        .matched-skills, .missing-skills {
+          margin-bottom: 16px;
+
+          h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+
+            mat-icon {
+              font-size: 18px;
+              width: 18px;
+              height: 18px;
+            }
+          }
+
+          mat-chip-set {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+          }
+        }
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding-top: 16px;
+        border-top: 1px solid #e0e0e0;
+      }
+    }
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #ccc;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 24px;
+    color: #666;
+    margin: 0 0 8px 0;
+  }
+
+  p {
+    color: #999;
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .recruitment-dashboard {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+}

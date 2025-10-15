@@ -1,0 +1,349 @@
+<div class="recruitment-dashboard">
+  <!-- Header -->
+  <mat-card class="header-card">
+    <mat-card-content>
+      <div class="header-content">
+        <div>
+          <h1>
+            <mat-icon>psychology</mat-icon>
+            AI-Powered Recruitment Dashboard
+          </h1>
+          <p>Upload CVs and use AI to find the best candidates for your positions</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>folder</mat-icon>
+        <div>
+          <h3>{{ stats.totalCVs }}</h3>
+          <p>Total CVs</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>star</mat-icon>
+        <div>
+          <h3>{{ stats.topMatches }}</h3>
+          <p>Top Matches (70%+)</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>trending_up</mat-icon>
+        <div>
+          <h3>{{ stats.averageMatchScore }}%</h3>
+          <p>Avg Match Score</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>schedule</mat-icon>
+        <div>
+          <h3>{{ stats.recentUploads }}</h3>
+          <p>This Week</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Main Content Tabs -->
+  <mat-card class="tabs-card">
+    <mat-tab-group [(selectedIndex)]="activeTab">
+      
+      <!-- Tab 1: Upload CV -->
+      <mat-tab label="Upload CV">
+        <div class="tab-content">
+          <form [formGroup]="uploadForm" class="upload-form">
+            <h2>Upload Candidate CV</h2>
+            <p class="description">Upload CVs with AI-powered text extraction and skill analysis</p>
+
+            <!-- File Upload Area -->
+            <div 
+              class="drop-zone" 
+              [class.has-file]="selectedFile"
+              (drop)="onFileDrop($event)" 
+              (dragover)="onDragOver($event)"
+              (click)="fileInput.click()">
+              
+              <mat-icon *ngIf="!selectedFile">cloud_upload</mat-icon>
+              <mat-icon *ngIf="selectedFile" color="primary">description</mat-icon>
+              
+              <h3>{{ selectedFile ? selectedFile.name : 'Drop CV file here or click to browse' }}</h3>
+              <p>{{ selectedFile ? (selectedFile.size / 1024).toFixed(2) + ' KB' : 'Supported: PDF, DOC, DOCX (Max 5MB)' }}</p>
+              
+              <input 
+                #fileInput 
+                type="file" 
+                accept=".pdf,.doc,.docx" 
+                (change)="onFileSelected($event)"
+                style="display: none">
+            </div>
+
+            <!-- Candidate Information -->
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Candidate Name</mat-label>
+                <input matInput formControlName="candidateName" placeholder="John Doe" required>
+                <mat-icon matSuffix>person</mat-icon>
+                <mat-error *ngIf="uploadForm.get('candidateName')?.hasError('required')">
+                  Name is required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Email Address</mat-label>
+                <input matInput type="email" formControlName="email" placeholder="john@example.com" required>
+                <mat-icon matSuffix>email</mat-icon>
+                <mat-error *ngIf="uploadForm.get('email')?.hasError('required')">
+                  Email is required
+                </mat-error>
+                <mat-error *ngIf="uploadForm.get('email')?.hasError('email')">
+                  Invalid email format
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button mat-button (click)="resetUploadForm()" type="button">
+                <mat-icon>refresh</mat-icon>
+                Reset
+              </button>
+              <button 
+                mat-raised-button 
+                color="primary" 
+                (click)="uploadCV()" 
+                [disabled]="uploadForm.invalid || !selectedFile || isLoading"
+                type="button">
+                <mat-icon>upload</mat-icon>
+                Upload & Analyze with AI
+              </button>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Tab 2: Job Matching -->
+      <mat-tab label="AI Job Matching">
+        <div class="tab-content">
+          <form [formGroup]="jobForm" class="job-form">
+            <h2>Job Description</h2>
+            <p class="description">Define the job requirements for AI-powered candidate ranking</p>
+
+            <div class="form-grid">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Job Title</mat-label>
+                <input matInput formControlName="title" placeholder="Senior Software Engineer" required>
+                <mat-icon matSuffix>work</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Job Description</mat-label>
+                <textarea 
+                  matInput 
+                  formControlName="description" 
+                  rows="6"
+                  placeholder="Detailed job description, responsibilities, and requirements..."
+                  required></textarea>
+                <mat-hint>Minimum 50 characters for accurate AI matching</mat-hint>
+              </mat-form-field>
+
+              <!-- Skills Section -->
+              <div class="skills-section full-width">
+                <label>Required Skills</label>
+                <div class="skills-input">
+                  <div class="skill-chips">
+                    <mat-chip-set>
+                      <mat-chip *ngFor="let skill of requiredSkills.controls; let i = index" [removable]="true" (removed)="removeSkill(i)">
+                        {{ skill.value }}
+                        <mat-icon matChipRemove>cancel</mat-icon>
+                      </mat-chip>
+                    </mat-chip-set>
+                  </div>
+                  <button mat-stroked-button (click)="addSkill()" type="button">
+                    <mat-icon>add</mat-icon>
+                    Add Skill
+                  </button>
+                </div>
+                
+                <!-- Common Skills Suggestions -->
+                <div class="skill-suggestions">
+                  <span class="label">Quick Add:</span>
+                  <button 
+                    mat-button 
+                    *ngFor="let skill of commonSkills.slice(0, 8)" 
+                    (click)="addCommonSkill(skill)"
+                    type="button"
+                    class="skill-suggestion">
+                    {{ skill }}
+                  </button>
+                </div>
+              </div>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Experience Level</mat-label>
+                <mat-select formControlName="experienceLevel">
+                  <mat-option *ngFor="let level of experienceLevels" [value]="level">
+                    {{ level }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matSuffix>stairs</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Department</mat-label>
+                <input matInput formControlName="department" placeholder="Engineering">
+                <mat-icon matSuffix>business</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Location</mat-label>
+                <input matInput formControlName="location" placeholder="Remote / New York, NY">
+                <mat-icon matSuffix>location_on</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Employment Type</mat-label>
+                <mat-select formControlName="employmentType">
+                  <mat-option value="Full-time">Full-time</mat-option>
+                  <mat-option value="Part-time">Part-time</mat-option>
+                  <mat-option value="Contract">Contract</mat-option>
+                  <mat-option value="Internship">Internship</mat-option>
+                </mat-select>
+                <mat-icon matSuffix>schedule</mat-icon>
+              </mat-form-field>
+            </div>
+
+            <div class="form-actions">
+              <button 
+                mat-raised-button 
+                color="accent" 
+                (click)="manualSearch()" 
+                [disabled]="jobForm.invalid || isSearching || uploadedCVs.length === 0"
+                type="button">
+                <mat-icon>search</mat-icon>
+                Find Best Candidates
+              </button>
+            </div>
+
+            <mat-hint *ngIf="uploadedCVs.length === 0" class="warning-hint">
+              <mat-icon>warning</mat-icon>
+              Please upload CVs first to perform AI matching
+            </mat-hint>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Tab 3: Ranked Results -->
+      <mat-tab label="Ranked Results">
+        <div class="tab-content">
+          <div class="results-header">
+            <h2>
+              AI-Ranked Candidates
+              <span *ngIf="rankedCandidates.length > 0">({{ rankedCandidates.length }})</span>
+            </h2>
+            <button 
+              mat-raised-button 
+              color="primary" 
+              (click)="exportResults()"
+              [disabled]="rankedCandidates.length === 0">
+              <mat-icon>download</mat-icon>
+              Export Results
+            </button>
+          </div>
+
+          <!-- Loading State -->
+          <div class="loading-state" *ngIf="isSearching">
+            <mat-spinner></mat-spinner>
+            <p>AI is analyzing candidates...</p>
+          </div>
+
+          <!-- Results List -->
+          <div class="results-list" *ngIf="!isSearching && rankedCandidates.length > 0">
+            <mat-card class="candidate-card" *ngFor="let result of rankedCandidates; let i = index">
+              <div class="rank-badge" [class]="'rank-' + (i + 1)">
+                <mat-icon *ngIf="i === 0">emoji_events</mat-icon>
+                <span>{{ i + 1 }}</span>
+              </div>
+
+              <mat-card-content>
+                <div class="candidate-header">
+                  <div class="candidate-info">
+                    <h3>{{ getCandidateName(result) }}</h3>
+                    <p>{{ getCandidateEmail(result) }}</p>
+                  </div>
+                  
+                  <div class="match-score" [ngClass]="getMatchColor((result.relevanceScore || 0) * 100)">
+                    <mat-icon>{{ getMatchIcon((result.relevanceScore || 0) * 100) }}</mat-icon>
+                    <span class="percentage">{{ ((result.relevanceScore || 0) * 100).toFixed(1) }}%</span>
+                    <span class="label">Match</span>
+                  </div>
+                </div>
+
+                <mat-divider></mat-divider>
+
+                <div class="skills-section">
+                  <div class="matched-skills" *ngIf="result.matchedSkills && result.matchedSkills.length > 0">
+                    <h4>
+                      <mat-icon>check_circle</mat-icon>
+                      Matched Skills ({{ result.matchedSkills.length }})
+                    </h4>
+                    <mat-chip-set>
+                      <mat-chip *ngFor="let skill of result.matchedSkills" color="primary">
+                        {{ skill }}
+                      </mat-chip>
+                    </mat-chip-set>
+                  </div>
+
+                  <div class="highlights" *ngIf="result.highlights && result.highlights.length > 0">
+                    <h4>
+                      <mat-icon>highlight</mat-icon>
+                      Key Highlights
+                    </h4>
+                    <ul>
+                      <li *ngFor="let highlight of result.highlights.slice(0, 3)">{{ highlight.substring(0, 150) }}...</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                 <!--  <button mat-button color="primary">
+                    <mat-icon>visibility</mat-icon>
+                    View Full CV
+                  </button> -->
+                  <button mat-button (click)="downloadCV(result)" *ngIf="result.id">
+                    <mat-icon>download</mat-icon>
+                    Download
+                  </button>
+                <!--   <button mat-button color="accent">
+                    <mat-icon>email</mat-icon>
+                    Contact
+                  </button> -->
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" *ngIf="!isSearching && rankedCandidates.length === 0">
+            <mat-icon>search_off</mat-icon>
+            <h3>No Results Yet</h3>
+            <p>Define a job description and click "Find Best Candidates" to see AI-ranked results</p>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </mat-card>
+</div>

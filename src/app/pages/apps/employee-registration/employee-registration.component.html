@@ -1,0 +1,342 @@
+<div class="registration-container">
+  <mat-card class="wizard-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>person_add</mat-icon>
+        Employee Registration Wizard
+      </mat-card-title>
+      <mat-card-subtitle>Complete all steps to register a new employee</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Stepper -->
+      <mat-stepper [linear]="isLinear" [selectedIndex]="currentStep" #stepper>
+        
+        <!-- Step 1: Basic Information -->
+        <mat-step [stepControl]="basicInfoForm" label="Basic Information">
+          <form [formGroup]="basicInfoForm" class="step-form">
+            <h3>Employee Details</h3>
+            <p class="step-description">Enter the basic information for the new employee</p>
+
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input matInput formControlName="firstName" placeholder="John" required>
+                <mat-icon matSuffix>person</mat-icon>
+                <mat-error *ngIf="basicInfoForm.get('firstName')?.hasError('required')">
+                  First name is required
+                </mat-error>
+                <mat-error *ngIf="basicInfoForm.get('firstName')?.hasError('minlength')">
+                  Minimum 2 characters required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input matInput formControlName="lastName" placeholder="Doe" required>
+                <mat-icon matSuffix>person</mat-icon>
+                <mat-error *ngIf="basicInfoForm.get('lastName')?.hasError('required')">
+                  Last name is required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" formControlName="email" placeholder="john.doe@company.com" required>
+                <mat-icon matSuffix>email</mat-icon>
+                <mat-error *ngIf="basicInfoForm.get('email')?.hasError('required')">
+                  Email is required
+                </mat-error>
+                <mat-error *ngIf="basicInfoForm.get('email')?.hasError('email')">
+                  Invalid email format
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Employee ID</mat-label>
+                <input matInput formControlName="employeeId" placeholder="EMP001" required>
+                <mat-icon matSuffix>badge</mat-icon>
+                <mat-hint>Format: 4-10 uppercase letters/numbers</mat-hint>
+                <mat-error *ngIf="basicInfoForm.get('employeeId')?.hasError('required')">
+                  Employee ID is required
+                </mat-error>
+                <mat-error *ngIf="basicInfoForm.get('employeeId')?.hasError('pattern')">
+                  Invalid format (e.g., EMP001)
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Department</mat-label>
+                <mat-select formControlName="department" required>
+                  <mat-option *ngFor="let dept of departments" [value]="dept">
+                    {{ dept }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matSuffix>business</mat-icon>
+                <mat-error>Department is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Phone Number</mat-label>
+                <input matInput formControlName="phoneNumber" placeholder="+1-555-0123">
+                <mat-icon matSuffix>phone</mat-icon>
+                <mat-error>Invalid phone number format</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Position</mat-label>
+                <input matInput formControlName="position" placeholder="Software Engineer">
+                <mat-icon matSuffix>work</mat-icon>
+              </mat-form-field>
+            </div>
+
+            <div class="step-actions">
+              <button mat-raised-button color="primary" (click)="submitBasicInfo()" [disabled]="isLoading">
+                <mat-icon>arrow_forward</mat-icon>
+                Next: Upload CV
+              </button>
+            </div>
+          </form>
+        </mat-step>
+
+        <!-- Step 2: CV Upload -->
+        <mat-step [stepControl]="cvUploadForm" label="CV Upload">
+          <div class="step-form">
+            <h3>Upload Employee CV</h3>
+            <p class="step-description">Upload the employee's curriculum vitae for skill extraction and analysis</p>
+
+            <form [formGroup]="cvUploadForm">
+              <div class="upload-section">
+                <!-- Drag & Drop Area -->
+                <div 
+                  class="drop-zone" 
+                  [class.has-file]="uploadedCV"
+                  (drop)="onFileDrop($event)" 
+                  (dragover)="onDragOver($event)"
+                  (click)="fileInput.click()">
+                  
+                  <mat-icon *ngIf="!uploadedCV">cloud_upload</mat-icon>
+                  <mat-icon *ngIf="uploadedCV" color="primary">check_circle</mat-icon>
+                  
+                  <h4>{{ uploadedCV ? uploadedCV.name : 'Drop CV file here or click to browse' }}</h4>
+                  <p>{{ uploadedCV ? 'File ready to upload' : 'Supported formats: PDF, DOC, DOCX (Max 5MB)' }}</p>
+                  
+                  <input 
+                    #fileInput 
+                    type="file" 
+                    accept=".pdf,.doc,.docx" 
+                    (change)="onFileSelected($event)"
+                    style="display: none">
+                </div>
+
+                <!-- CV Preview -->
+                <div class="cv-preview" *ngIf="cvPreview">
+                  <h4>File Details:</h4>
+                  <pre>{{ cvPreview }}</pre>
+                  <button mat-button color="warn" (click)="removeCV()">
+                    <mat-icon>delete</mat-icon>
+                    Remove File
+                  </button>
+                </div>
+
+                <!-- Replace Existing Option -->
+                <mat-checkbox formControlName="replaceExisting" *ngIf="uploadedCV" class="replace-checkbox">
+                  Replace existing CV if one exists
+                </mat-checkbox>
+              </div>
+            </form>
+
+            <div class="step-actions">
+              <button mat-button (click)="previousStep()">
+                <mat-icon>arrow_back</mat-icon>
+                Back
+              </button>
+              <button mat-button (click)="skipCV()">
+                Skip This Step
+              </button>
+              <button mat-raised-button color="primary" (click)="submitCV()" [disabled]="!uploadedCV || isLoading">
+                <mat-icon>upload</mat-icon>
+                Upload & Continue
+              </button>
+            </div>
+          </div>
+        </mat-step>
+
+        <!-- Step 3: Face Recognition Registration -->
+        <mat-step [stepControl]="biometricForm" label="Face Recognition">
+          <div class="step-form">
+            <h3>Face Recognition Registration</h3>
+            <p class="step-description">Capture your face for secure presence tracking</p>
+
+            <form [formGroup]="biometricForm">
+
+              <!-- Face Capture Area -->
+              <div class="biometric-capture">
+                <div class="capture-visual" [ngClass]="biometricCaptureStatus">
+                  <!-- Face Preview -->
+                  <img *ngIf="capturedImagePreview" 
+                       [src]="capturedImagePreview" 
+                       alt="Captured Face"
+                       class="face-preview">
+                  
+                  <!-- Icons for other states -->
+                  <mat-icon *ngIf="biometricCaptureStatus === 'idle' && !capturedImagePreview">face</mat-icon>
+                  <mat-spinner *ngIf="biometricCaptureStatus === 'capturing'" diameter="80"></mat-spinner>
+                  <mat-icon *ngIf="biometricCaptureStatus === 'success' && !capturedImagePreview" color="primary">check_circle</mat-icon>
+                  <mat-icon *ngIf="biometricCaptureStatus === 'error'" color="warn">error</mat-icon>
+                </div>
+
+                <div class="capture-status">
+                  <ng-container [ngSwitch]="biometricCaptureStatus">
+                    <div *ngSwitchCase="'idle'">
+                      <h4>Ready to Capture</h4>
+                      <p>Click below to open camera and capture your face</p>
+                    </div>
+                    <div *ngSwitchCase="'capturing'">
+                      <h4>Capturing...</h4>
+                      <p>Please look at the camera. Capturing in 2 seconds...</p>
+                    </div>
+                    <div *ngSwitchCase="'success'">
+                      <h4>Capture Successful!</h4>
+                      <p>Face image captured successfully</p>
+                    </div>
+                    <div *ngSwitchCase="'error'">
+                      <h4>Capture Failed</h4>
+                      <p>Please allow camera access and try again</p>
+                    </div>
+                  </ng-container>
+                </div>
+
+                <div class="capture-buttons">
+                  <button 
+                    mat-raised-button 
+                    color="accent" 
+                    (click)="startBiometricCapture()"
+                    [disabled]="biometricCaptureStatus === 'capturing'">
+                    <mat-icon>camera_alt</mat-icon>
+                    {{ biometricCaptureStatus === 'success' ? 'Recapture Face' : 'Capture Face' }}
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="step-actions">
+              <button mat-button (click)="previousStep()">
+                <mat-icon>arrow_back</mat-icon>
+                Back
+              </button>
+              <button mat-button (click)="skipBiometric()">
+                Skip Face Registration
+              </button>
+              <button 
+                mat-raised-button 
+                color="primary" 
+                (click)="submitBiometric()" 
+                [disabled]="biometricCaptureStatus !== 'success' || isLoading">
+                <mat-icon>arrow_forward</mat-icon>
+                Register Face & Continue
+              </button>
+            </div>
+          </div>
+        </mat-step>
+
+        <!-- Step 4: Confirmation -->
+        <mat-step label="Confirmation">
+          <div class="step-form">
+            <h3>Registration Summary</h3>
+            <p class="step-description">Review the registration details before completing</p>
+
+            <div class="summary-card">
+              <mat-card>
+                <mat-card-header>
+                  <mat-icon mat-card-avatar>person</mat-icon>
+                  <mat-card-title>Employee Information</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="summary-grid">
+                    <div class="summary-item">
+                      <label>Name:</label>
+                      <span>{{ summaryData.employee.firstName }} {{ summaryData.employee.lastName }}</span>
+                    </div>
+                    <div class="summary-item">
+                      <label>Email:</label>
+                      <span>{{ summaryData.employee.email }}</span>
+                    </div>
+                    <div class="summary-item">
+                      <label>Employee Number:</label>
+                      <span>{{ summaryData.employee.employeeNumber }}</span>
+                    </div>
+                    <div class="summary-item">
+                      <label>Department:</label>
+                      <span>{{ summaryData.employee.department }}</span>
+                    </div>
+                    <div class="summary-item" *ngIf="summaryData.employee.position">
+                      <label>Position:</label>
+                      <span>{{ summaryData.employee.position }}</span>
+                    </div>
+                    <div class="summary-item" *ngIf="summaryData.employee.phoneNumber">
+                      <label>Phone:</label>
+                      <span>{{ summaryData.employee.phoneNumber }}</span>
+                    </div>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card>
+                <mat-card-header>
+                  <mat-icon mat-card-avatar>description</mat-icon>
+                  <mat-card-title>CV Status</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="status-item">
+                    <mat-icon [color]="summaryData.cvUploaded ? 'primary' : 'warn'">
+                      {{ summaryData.cvUploaded ? 'check_circle' : 'cancel' }}
+                    </mat-icon>
+                    <span>{{ summaryData.cvUploaded ? 'CV Uploaded: ' + summaryData.cvFileName : 'No CV uploaded' }}</span>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card>
+                <mat-card-header>
+                  <mat-icon mat-card-avatar>face</mat-icon>
+                  <mat-card-title>Face Recognition Status</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="status-item">
+                    <mat-icon [color]="summaryData.biometricCaptured ? 'primary' : 'warn'">
+                      {{ summaryData.biometricCaptured ? 'check_circle' : 'cancel' }}
+                    </mat-icon>
+                    <span>{{ summaryData.biometricCaptured ? 'Face Registered' : 'No face registered' }}</span>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+
+            <div class="step-actions">
+              <button mat-button (click)="previousStep()">
+                <mat-icon>arrow_back</mat-icon>
+                Back
+              </button>
+              <button mat-button (click)="resetWizard()">
+                <mat-icon>refresh</mat-icon>
+                Start Over
+              </button>
+              <button mat-raised-button color="primary" (click)="finishRegistration()">
+                <mat-icon>check</mat-icon>
+                Complete Registration
+              </button>
+            </div>
+          </div>
+        </mat-step>
+
+      </mat-stepper>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <mat-spinner></mat-spinner>
+    <p>Processing...</p>
+  </div>
+</div>

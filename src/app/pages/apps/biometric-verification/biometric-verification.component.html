@@ -1,0 +1,166 @@
+<div class="verification-container">
+  <mat-card class="verification-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>verified_user</mat-icon>
+        Biometric Verification Testing
+      </mat-card-title>
+      <mat-card-subtitle>Test face recognition verification against registered employees</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="verificationForm" class="verification-form">
+        
+        <!-- Employee ID Input -->
+        <div class="form-section">
+          <h3>1. Enter Employee ID</h3>
+          <mat-form-field appearance="outline" class="employee-id-field">
+            <mat-label>Employee ID</mat-label>
+            <input matInput type="text" formControlName="employeeId" placeholder="e.g., EMP001" required>
+            <mat-icon matSuffix>badge</mat-icon>
+            <mat-hint>Enter the employee number (e.g., EMP001)</mat-hint>
+            <mat-error *ngIf="verificationForm.get('employeeId')?.hasError('required')">
+              Employee ID is required
+            </mat-error>
+            <mat-error *ngIf="verificationForm.get('employeeId')?.hasError('minlength')">
+              Minimum 3 characters required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Face Capture -->
+        <div class="form-section">
+          <h3>2. Capture Face</h3>
+          
+          <div class="capture-area">
+            <div class="capture-visual" [ngClass]="captureStatus">
+              <!-- Face Preview -->
+              <img *ngIf="capturedImagePreview" 
+                   [src]="capturedImagePreview" 
+                   alt="Captured Face"
+                   class="face-preview">
+              
+              <!-- Status Icons -->
+              <mat-icon *ngIf="captureStatus === 'idle' && !capturedImagePreview">face</mat-icon>
+              <mat-spinner *ngIf="captureStatus === 'capturing'" diameter="80"></mat-spinner>
+              <mat-icon *ngIf="captureStatus === 'success' && !capturedImagePreview" color="primary">
+                check_circle
+              </mat-icon>
+              <mat-icon *ngIf="captureStatus === 'error'" color="warn">error</mat-icon>
+            </div>
+
+            <div class="capture-info">
+              <ng-container [ngSwitch]="captureStatus">
+                <div *ngSwitchCase="'idle'">
+                  <h4>Ready to Capture</h4>
+                  <p>Click the button to open your camera</p>
+                </div>
+                <div *ngSwitchCase="'capturing'">
+                  <h4>Capturing...</h4>
+                  <p>Please wait...</p>
+                </div>
+                <div *ngSwitchCase="'success'">
+                  <h4>Capture Complete!</h4>
+                  <p>Data ready for verification</p>
+                </div>
+                <div *ngSwitchCase="'error'">
+                  <h4>Capture Failed</h4>
+                  <p>Please try again</p>
+                </div>
+              </ng-container>
+            </div>
+
+            <button 
+              mat-raised-button 
+              color="accent" 
+              type="button"
+              (click)="startCapture()"
+              [disabled]="captureStatus === 'capturing'">
+              <mat-icon>camera_alt</mat-icon>
+              {{ captureStatus === 'success' ? 'Recapture Face' : 'Capture Face' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Verification Actions -->
+        <div class="form-section">
+          <h3>3. Verify Face</h3>
+          <div class="action-buttons">
+            <button 
+              mat-raised-button 
+              color="primary" 
+              type="button"
+              (click)="verifyBiometric()"
+              [disabled]="verificationForm.invalid || captureStatus !== 'success' || isLoading">
+              <mat-icon>verified</mat-icon>
+              Verify Face
+            </button>
+
+            <button 
+              mat-stroked-button 
+              type="button"
+              (click)="reset()">
+              <mat-icon>refresh</mat-icon>
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Verification Result -->
+        <div class="form-section" *ngIf="showResult && verificationResult">
+          <h3>Verification Result</h3>
+          
+          <mat-card [class.success-result]="verificationResult.verified" 
+                    [class.failed-result]="!verificationResult.verified"
+                    class="result-card">
+            <mat-card-content>
+              <div class="result-icon">
+                <mat-icon *ngIf="verificationResult.verified" color="primary">check_circle</mat-icon>
+                <mat-icon *ngIf="!verificationResult.verified" color="warn">cancel</mat-icon>
+              </div>
+              
+              <div class="result-details">
+                <h2>{{ verificationResult.verified ? 'Verification Successful' : 'Verification Failed' }}</h2>
+                
+                <div class="result-info">
+                  <div class="info-row">
+                    <span class="label">Employee ID:</span>
+                    <span class="value">{{ verificationResult.employeeId }}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="label">Confidence:</span>
+                    <span class="value confidence-score" [class.high-confidence]="verificationResult.confidence >= 90">
+                      {{ verificationResult.confidence }}%
+                    </span>
+                  </div>
+                  <div class="info-row">
+                    <span class="label">Verified At:</span>
+                    <span class="value">{{ verificationResult.verifiedAt | date:'short' }}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="label">Status:</span>
+                    <span class="value" [class.verified]="verificationResult.verified" 
+                          [class.failed]="!verificationResult.verified">
+                      {{ verificationResult.verified ? '✓ VERIFIED' : '✗ NOT VERIFIED' }}
+                    </span>
+                  </div>
+                  <div class="info-row" *ngIf="verificationResult.message">
+                    <span class="label">Message:</span>
+                    <span class="value">{{ verificationResult.message }}</span>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <mat-spinner></mat-spinner>
+    <p>Verifying...</p>
+  </div>
+</div>

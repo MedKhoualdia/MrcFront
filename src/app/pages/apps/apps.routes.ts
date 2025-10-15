@@ -26,6 +26,83 @@ export const AppsRoutes: Routes = [
     path: '',
     children: [
       {
+        path: 'hr-cv-search',
+        loadComponent: () => import('./hr-cv-search/hr-cv-search.component').then(m => m.HrCvSearchComponent),
+        data: {
+          title: 'HR CV Management',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'HR CV Management' },
+          ],
+        },
+      },
+      {
+        path: 'hr-recruitment-dashboard',
+        loadComponent: () => import('./hr-recruitment-dashboard/hr-recruitment-dashboard.component').then(m => m.HrRecruitmentDashboardComponent),
+        data: {
+          title: 'AI Recruitment Dashboard',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'AI Recruitment' },
+          ],
+        },
+      },
+      {
+        path: 'biometric-verification',
+        loadComponent: () => import('./biometric-verification/biometric-verification.component').then(m => m.BiometricVerificationComponent),
+        data: {
+          title: 'Biometric Verification',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'Biometric Verification' },
+          ],
+        },
+      },
+      {
+        path: 'presence-check',
+        loadComponent: () => import('./presence-check/presence-check.component').then(m => m.PresenceCheckComponent),
+        data: {
+          title: 'Presence Check',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'Presence Check' },
+          ],
+        },
+      },
+      {
+        path: 'hr-presence-dashboard',
+        loadComponent: () => import('./hr-presence-dashboard/hr-presence-dashboard.component').then(m => m.HrPresenceDashboardComponent),
+        data: {
+          title: 'HR Presence Dashboard',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'HR Presence Dashboard' },
+          ],
+        },
+      },
+      {
+        path: 'employee-registration',
+        loadComponent: () => import('./employee-registration/employee-registration.component').then(m => m.EmployeeRegistrationComponent),
+        data: {
+          title: 'Employee Registration',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'Employee Registration' },
+          ],
+        },
+      },
+      {
+        path: 'employee-dashboard/:id',
+        loadComponent: () => import('./employee-dashboard/employee-dashboard.component').then(m => m.EmployeeDashboardComponent),
+        data: {
+          title: 'Employee Dashboard',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'Employee Dashboard' },
+          ],
+        },
+      },
+      {
         path: 'hr',
         component: AppHRComponent,
         data: {
