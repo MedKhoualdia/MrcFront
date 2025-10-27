@@ -1,0 +1,446 @@
+.employee-management {
+  padding: 24px;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: hidden;
+
+  .header-card {
+    margin-bottom: 24px;
+    
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 28px;
+        font-weight: 500;
+        
+        mat-icon {
+          font-size: 32px;
+          width: 32px;
+          height: 32px;
+        }
+      }
+      
+      p {
+        margin: 8px 0 0 0;
+        color: #666;
+        font-size: 16px;
+      }
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    
+    .edit-button {
+      color: #1976d2;
+      
+      &:hover {
+        background-color: rgba(25, 118, 210, 0.1);
+        transform: scale(1.1);
+      }
+    }
+    
+    .status-button {
+      transition: all 0.3s ease;
+      
+      &.active {
+        color: #f44336;
+        
+        &:hover {
+          background-color: rgba(244, 67, 54, 0.1);
+        }
+      }
+      
+      &.inactive {
+        color: #4caf50;
+        
+        &:hover {
+          background-color: rgba(76, 175, 80, 0.1);
+        }
+      }
+      
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+    
+    .delete-button {
+      color: #f44336;
+      
+      &:hover {
+        background-color: rgba(244, 67, 54, 0.1);
+        transform: scale(1.1);
+      }
+    }
+    
+    .mobile-menu-button {
+      display: none;
+      color: #666;
+      
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+    
+    button {
+      transition: all 0.3s ease;
+      min-width: 36px;
+      min-height: 36px;
+      
+      i-tabler {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 100%;
+    
+    .mat-mdc-table {
+      width: 100%;
+      min-width: 600px;
+      table-layout: fixed;
+      
+      .mat-mdc-header-cell {
+        font-weight: 600;
+        color: #333;
+      }
+      
+      .mat-mdc-cell {
+        padding: 12px 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      
+      .mat-mdc-row:hover {
+        background-color: #f5f5f5;
+      }
+      
+      // Define column widths for better table layout
+      .mat-column-profileImage { width: 60px; flex: 0 0 60px; }
+      .mat-column-fullName { width: 150px; flex: 0 0 150px; }
+      .mat-column-email { width: 180px; flex: 0 0 180px; }
+      .mat-column-phone { width: 120px; flex: 0 0 120px; }
+      .mat-column-role { width: 100px; flex: 0 0 100px; }
+      .mat-column-department { width: 120px; flex: 0 0 120px; }
+      .mat-column-position { width: 120px; flex: 0 0 120px; }
+      .mat-column-salary { width: 100px; flex: 0 0 100px; }
+      .mat-column-joiningDate { width: 110px; flex: 0 0 110px; }
+      .mat-column-status { width: 80px; flex: 0 0 80px; }
+      .mat-column-actions { width: 120px; flex: 0 0 120px; }
+    }
+  }
+  
+  .status-chip {
+    &.active {
+      background-color: #4caf50;
+      color: white;
+    }
+    
+    &.inactive {
+      background-color: #f44336;
+      color: white;
+    }
+  }
+
+  mat-chip {
+    font-size: 12px;
+    min-height: 24px;
+  }
+
+  .profile-image {
+    border: 2px solid #e0e0e0;
+    object-fit: cover;
+  }
+
+  .table-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    .search-section {
+      flex: 1;
+      min-width: 250px;
+      max-width: 400px;
+
+      .search-field {
+        width: 100%;
+        
+        .mat-mdc-form-field-wrapper {
+          margin: 0;
+        }
+      }
+    }
+
+    .action-section {
+      flex-shrink: 0;
+
+      .add-employee-btn {
+        min-width: 140px;
+        height: 44px;
+
+        mat-icon {
+          margin-right: 8px;
+        }
+
+        .button-text {
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// Loading state
+.mat-mdc-progress-spinner {
+  margin: 0 auto;
+}
+
+// Action menu styling
+.action-menu {
+  .delete-menu-item {
+    color: #f44336;
+    
+    &:hover {
+      background-color: rgba(244, 67, 54, 0.1);
+    }
+  }
+  
+  mat-icon {
+    margin-right: 12px;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .employee-management .action-buttons {
+    .edit-button, .status-button, .delete-button {
+      display: none;
+    }
+    
+    .mobile-menu-button {
+      display: flex !important;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .employee-management {
+    padding: 16px;
+    
+    .header-card h1 {
+      font-size: 24px;
+      
+      mat-icon {
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+    }
+    
+    .table-header-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      
+      .search-section {
+        max-width: 100%;
+      }
+      
+      .action-section {
+        display: flex;
+        justify-content: center;
+        
+        .add-employee-btn {
+          width: 100%;
+          max-width: 250px;
+        }
+      }
+    }
+    
+    .table-responsive {
+      overflow-x: auto;
+      margin: 0 -16px;
+      
+      .mat-mdc-table {
+        min-width: 600px;
+      }
+      
+      // Hide some columns on mobile to save space
+      .mat-column-department,
+      .mat-column-salary,
+      .mat-column-joiningDate {
+        display: none;
+      }
+      
+      // Adjust remaining column widths for mobile
+      .mat-column-fullName { width: 120px; flex: 0 0 120px; }
+      .mat-column-email { width: 140px; flex: 0 0 140px; }
+      .mat-column-phone { width: 100px; flex: 0 0 100px; }
+      .mat-column-role { width: 80px; flex: 0 0 80px; }
+      .mat-column-position { width: 100px; flex: 0 0 100px; }
+      .mat-column-status { width: 70px; flex: 0 0 70px; }
+      .mat-column-actions { width: 80px; flex: 0 0 80px; }
+    }
+    
+    .action-buttons {
+      justify-content: center;
+      
+      .mobile-menu-button {
+        display: flex !important;
+      }
+      
+      .edit-button, .status-button, .delete-button {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .employee-management {
+    padding: 8px;
+    
+    .header-card {
+      padding: 12px;
+      
+      h1 {
+        font-size: 20px;
+        text-align: center;
+      }
+    }
+    
+    .table-header-row {
+      .search-section {
+        .mat-mdc-form-field {
+          width: 100%;
+        }
+      }
+      
+      .add-employee-btn {
+        font-size: 14px;
+        padding: 8px 16px;
+        width: 100%;
+      }
+    }
+    
+    .table-responsive {
+      margin: 0 -8px;
+      
+      .mat-mdc-table {
+        min-width: 400px;
+      }
+      
+      // Hide additional columns on very small screens
+      .mat-column-phone,
+      .mat-column-role,
+      .mat-column-email,
+      .mat-column-department,
+      .mat-column-salary,
+      .mat-column-joiningDate {
+        display: none;
+      }
+      
+      // Only show essential columns on very small screens
+      .mat-column-fullName { width: 150px; flex: 0 0 150px; }
+      .mat-column-position { width: 120px; flex: 0 0 120px; }
+      .mat-column-status { width: 70px; flex: 0 0 70px; }
+      .mat-column-actions { width: 80px; flex: 0 0 80px; }
+    }
+    
+    .mobile-menu {
+      max-width: 180px;
+      
+      button {
+        font-size: 13px;
+        min-height: 36px;
+        padding: 6px 12px;
+        
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          margin-right: 6px;
+        }
+      }
+    }
+    
+    .cardWithShadow .p-24 {
+      padding: 16px;
+    }
+  }
+}
+
+// Snackbar styles
+.success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.info-snackbar {
+  background-color: #2196f3 !important;
+  color: white !important;
+}
+
+// Bootstrap-like utilities
+.p-24 { padding: 24px; }
+.mb-3 { margin-bottom: 1rem; }
+.mt-2 { margin-top: 0.5rem; }
+.text-center { text-align: center; }
+.d-flex { display: flex; }
+.align-items-center { align-items: center; }
+.justify-content-end { justify-content: flex-end; }
+.justify-content-between { justify-content: space-between; }
+.w-100 { width: 100%; }
+.m-l-16 { margin-left: 16px; }
+.m-t-0 { margin-top: 0; }
+.f-w-600 { font-weight: 600; }
+.f-s-16 { font-size: 16px; }
+.f-s-14 { font-size: 14px; }
+.mat-subtitle-1 { margin: 0; }
+.mat-body-1 { margin: 0; }
+.rounded-circle { border-radius: 50%; }
+
+.row {
+  display: flex;
+  margin: -0.5rem;
+}
+
+.col-lg-4 {
+  flex: 0 0 33.333333%;
+  padding: 0.5rem;
+}
+
+.hide-hint .mat-mdc-form-field-hint-wrapper {
+  display: none;
+}
+
+.cardWithShadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}

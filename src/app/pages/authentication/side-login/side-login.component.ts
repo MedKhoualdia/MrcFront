@@ -5,6 +5,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { MaterialModule } from '../../../material.module';
 import {CoreService} from "../../../services/core.service";
 import {CommonModule} from "@angular/common";
+import { UserRole } from 'src/app/models';
 
 @Component({
   selector: 'app-side-login',
@@ -29,10 +30,27 @@ export class AppSideLoginComponent {
 
   submit() {
     if (this.form.valid) {
-      this.authService.login(this.form.value).subscribe({
-        next: (response: any) => {
-          localStorage.setItem('authToken', response.token);
-          this.router.navigate(['/dashboards/dashboard1']);
+      const loginData = {
+        email: this.form.value.email!,
+        password: this.form.value.password!
+      };
+      
+      this.authService.login(loginData).subscribe({
+        next: (response) => {
+          // Redirect based on user role
+          switch (response.role) {
+            case 'ADMIN':
+              this.router.navigate(['/admin/dashboard']);
+              break;
+            case 'HR_MANAGER':
+              this.router.navigate(['/hr/dashboard']);
+              break;
+            case 'EMPLOYEE':
+              this.router.navigate(['/employee/dashboard']);
+              break;
+            default:
+              this.router.navigate(['/dashboards/dashboard1']);
+          }
         },
         error: (error) => {
           console.error('Login failed', error);

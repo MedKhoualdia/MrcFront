@@ -21,7 +21,7 @@
                   >
                   <div class="text-center m-t-24">
                     <img
-                      src="/assets/images/profile/user-1.jpg"
+                      [src]="getProfileImageUrl(me?.profileImage, me?.profileImageBase64)"
                       class="rounded-circle"
                       width="120"
                     />
@@ -104,7 +104,7 @@
                         class="w-100"
                         color="primary"
                       >
-                        <input matInput type="text" value="Mathew Anderson" />
+                        <input matInput type="text" [value]="(me?.firstName || '') + ' ' + (me?.lastName || '')" />
                       </mat-form-field>
                       <!-- input -->
                       <mat-label class="mat-subtitle-2 f-w-600 m-b-8 d-block"
@@ -130,7 +130,7 @@
                         <input
                           matInput
                           type="email"
-                          value="info@modernize.com"
+                          [value]="me?.email || ''"
                         />
                       </mat-form-field>
                     </div>
@@ -173,7 +173,7 @@
                         class="w-100"
                         color="primary"
                       >
-                        <input matInput type="text" value="+91 12345 65478" />
+                        <input matInput type="text" [value]="me?.phoneNumber || ''" />
                       </mat-form-field>
                     </div>
                     <div class="col-12">

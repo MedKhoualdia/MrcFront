@@ -294,6 +294,17 @@ export const AppsRoutes: Routes = [
         },
       },
       {
+        path: 'reclamation',
+        loadComponent: () => import('./reclamation/reclamation.component').then(m => m.ReclamationComponent),
+        data: {
+          title: 'Reclamation',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'Reclamation' },
+          ],
+        },
+      },
+      {
         path: 'invoice',
         component: AppInvoiceListComponent,
         data: {

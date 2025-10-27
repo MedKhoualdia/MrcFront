@@ -7,6 +7,7 @@ import { AppSettings } from 'src/app/config';
 import { filter } from 'rxjs/operators';
 import { NavigationEnd, Router } from '@angular/router';
 import { navItems } from './vertical/sidebar/sidebar-data';
+import { NavigationService } from 'src/app/services/navigation.service';
 import { NavService } from '../../services/nav.service';
 import { AppNavItemComponent } from './vertical/sidebar/nav-item/nav-item.component';
 import { RouterModule } from '@angular/router';
@@ -63,7 +64,7 @@ interface quicklinks {
   encapsulation: ViewEncapsulation.None,
 })
 export class FullComponent implements OnInit {
-  navItems = navItems;
+  navItems: any[] = [];
 
   @ViewChild('leftsidenav')
   public sidenav: MatSidenav;
@@ -193,7 +194,8 @@ export class FullComponent implements OnInit {
     private mediaMatcher: MediaMatcher,
     private router: Router,
     private breakpointObserver: BreakpointObserver,
-    private navService: NavService
+    private navService: NavService,
+    private navigationService: NavigationService
   ) {
     this.htmlElement = document.querySelector('html')!;
     this.layoutChangesSubscription = this.breakpointObserver
@@ -221,6 +223,17 @@ export class FullComponent implements OnInit {
   }
 
   ngOnInit(): void {}
+
+  ngAfterViewInit(): void {
+    // Populate nav items based on logged in user's role
+    try {
+      this.navItems = this.navigationService.getMenuItems();
+    } catch (err) {
+      // Fallback to static navItems
+      this.navItems = navItems as any[];
+      console.error('Failed to load dynamic menu items, falling back to static navItems', err);
+    }
+  }
 
   ngOnDestroy() {
     this.layoutChangesSubscription.unsubscribe();

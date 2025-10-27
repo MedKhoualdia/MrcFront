@@ -74,13 +74,13 @@
                 Email
               </mat-label>
               <mat-form-field appearance="outline" class="w-100" color="primary">
-                <input matInput formControlName="email" />
+                <input matInput type="email" formControlName="email" />
                 <mat-hint *ngIf="f['email'].touched && f['email'].invalid" class="m-b-16 error-msg">
                   <div *ngIf="f['email'].errors?.['required']" class="text-error">
                     Email is required.
                   </div>
                   <div *ngIf="f['email'].errors?.['email']" class="text-error">
-                    Please enter a valid email.
+                    Please enter a valid email address.
                   </div>
                 </mat-hint>
               </mat-form-field>

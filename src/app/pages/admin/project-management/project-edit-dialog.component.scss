@@ -1,0 +1,14 @@
+.dialog-form {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  .full-width { flex: 1; }
+  .third-width { flex: 1; min-width: 0; }
+}
+
+mat-dialog-content { padding-top: 8px; }

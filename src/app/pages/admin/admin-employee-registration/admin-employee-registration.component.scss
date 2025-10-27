@@ -1,0 +1,282 @@
+.admin-employee-registration {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .header-card {
+    margin-bottom: 24px;
+    
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 28px;
+        font-weight: 500;
+        
+        mat-icon {
+          font-size: 32px;
+          width: 32px;
+          height: 32px;
+        }
+      }
+      
+      p {
+        margin: 8px 0 0 0;
+        color: #666;
+        font-size: 16px;
+      }
+    }
+  }
+
+  .registration-form-card {
+    .form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      
+      mat-form-field {
+        flex: 1;
+        
+        &.full-width {
+          flex: 1 1 100%;
+        }
+      }
+      
+      &.profile-upload {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 32px;
+        
+        .profile-image-section {
+          width: 100%;
+          text-align: center;
+          
+          h3 {
+            margin-bottom: 16px;
+            color: #333;
+          }
+          
+          .image-upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            
+            .image-preview, .no-image-placeholder {
+              width: 120px;
+              height: 120px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              position: relative;
+              
+              &.image-preview {
+                border: 3px solid #1976d2;
+              }
+              
+              &.no-image-placeholder {
+                border: 2px dashed #ccc;
+                background-color: #f5f5f5;
+                
+                mat-icon {
+                  font-size: 48px;
+                  width: 48px;
+                  height: 48px;
+                  color: #999;
+                }
+                
+                p {
+                  margin: 8px 0 0 0;
+                  color: #999;
+                  font-size: 14px;
+                }
+              }
+              
+              .preview-image {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+              }
+              
+              .remove-image {
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                background-color: #f44336;
+                color: white;
+                width: 32px;
+                height: 32px;
+                
+                mat-icon {
+                  font-size: 18px;
+                  width: 18px;
+                  height: 18px;
+                }
+              }
+            }
+            
+            .upload-button {
+              margin-top: 8px;
+              
+              mat-icon {
+                margin-right: 8px;
+              }
+            }
+            
+            .upload-hint {
+              margin: 0;
+              color: #666;
+              font-size: 12px;
+              text-align: center;
+            }
+          }
+        }
+      }
+
+      &.profile-display {
+        .profile-image-section {
+          h3 {
+            margin-bottom: 16px;
+            color: #333;
+            font-weight: 500;
+          }
+          
+          .current-image-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            
+            .current-profile-image {
+              width: 120px;
+              height: 120px;
+              border-radius: 50%;
+              object-fit: cover;
+              border: 3px solid #e0e0e0;
+              box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            
+            .image-note {
+              margin: 0;
+              color: #666;
+              font-size: 13px;
+              text-align: center;
+              font-style: italic;
+            }
+          }
+        }
+      }
+      
+      .status-toggle {
+        align-self: flex-start;
+        margin-top: 8px;
+      }
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    .section-title {
+      margin: 24px 0 16px 0;
+      color: #333;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      &::before {
+        content: '';
+        width: 4px;
+        height: 20px;
+        background: #1976d2;
+        border-radius: 2px;
+      }
+    }
+
+    mat-divider {
+      margin: 32px 0 16px 0;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: flex-end;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #e0e0e0;
+      
+      button {
+        min-width: 140px;
+        height: 44px;
+        
+        mat-spinner {
+          margin-right: 8px;
+        }
+        
+        mat-icon {
+          margin-right: 8px;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+        
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+// Global form styling
+mat-form-field {
+  width: 100%;
+  
+  &.mat-form-field-appearance-outline {
+    .mat-form-field-wrapper {
+      margin: 0;
+    }
+    
+    .mat-form-field-infix {
+      padding: 16px 14px;
+    }
+  }
+}
+
+// Error styling
+.mat-error {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+// Loading state
+.mat-raised-button:disabled {
+  opacity: 0.7;
+}
+
+// Success/Error snackbar styling
+.success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.info-snackbar {
+  background-color: #2196f3 !important;
+  color: white !important;
+}

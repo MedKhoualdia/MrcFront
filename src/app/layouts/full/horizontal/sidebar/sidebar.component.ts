@@ -5,7 +5,7 @@ import {
   ChangeDetectorRef,
   OnChanges,
 } from '@angular/core';
-import { navItems } from './sidebar-data';
+import { NavigationService } from 'src/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { NavService } from '../../../../services/nav.service';
 import { MediaMatcher } from '@angular/cdk/layout';
@@ -19,7 +19,8 @@ import { CommonModule } from '@angular/common';
   templateUrl: './sidebar.component.html',
 })
 export class AppHorizontalSidebarComponent implements OnInit {
-  navItems = navItems;
+  navItems: any[] = [];
+  
   parentActive = '';
 
   mobileQuery: MediaQueryList;
@@ -30,6 +31,8 @@ export class AppHorizontalSidebarComponent implements OnInit {
     public router: Router,
     media: MediaMatcher,
     changeDetectorRef: ChangeDetectorRef
+    ,
+    private navigationService: NavigationService
   ) {
     this.mobileQuery = media.matchMedia('(min-width: 1100px)');
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
@@ -40,4 +43,12 @@ export class AppHorizontalSidebarComponent implements OnInit {
   }
 
   ngOnInit(): void { }
+
+  ngAfterViewInit(): void {
+    try {
+      this.navItems = this.navigationService.getMenuItems();
+    } catch (err) {
+      console.error('Failed to load dynamic nav items for horizontal sidebar', err);
+    }
+  }
 }

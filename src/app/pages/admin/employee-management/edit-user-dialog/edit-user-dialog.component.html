@@ -1,0 +1,147 @@
+<div class="edit-user-dialog">
+  <div mat-dialog-title class="dialog-header">
+    <h2>
+      <mat-icon>edit</mat-icon>
+      Edit Employee
+    </h2>
+    <p>Update employee information</p>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <form [formGroup]="editForm">
+      <!-- Profile Image Upload -->
+      <div class="profile-upload-section">
+        <h3>Profile Image</h3>
+        <div class="image-upload-container">
+          <div class="image-preview" *ngIf="imagePreview; else noImage">
+            <img [src]="imagePreview" alt="Profile Preview" class="preview-image">
+            <button mat-icon-button class="remove-image" (click)="removeProfileImage()" type="button">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          <ng-template #noImage>
+            <div class="no-image-placeholder">
+              <mat-icon>person</mat-icon>
+              <p>No image selected</p>
+            </div>
+          </ng-template>
+          <input type="file" 
+                 accept="image/*" 
+                 (change)="onFileSelect($event)" 
+                 #fileInput 
+                 style="display: none;">
+          <button mat-stroked-button type="button" (click)="fileInput.click()" class="upload-button">
+            <mat-icon>cloud_upload</mat-icon>
+            Change Image
+          </button>
+        </div>
+      </div>
+
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+            <input matInput formControlName="firstName">
+            <mat-error *ngIf="firstName?.hasError('required')">First name is required</mat-error>
+            <mat-error *ngIf="firstName?.hasError('minlength')">First name must be at least 2 characters</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput formControlName="lastName">
+            <mat-error *ngIf="lastName?.hasError('required')">Last name is required</mat-error>
+            <mat-error *ngIf="lastName?.hasError('minlength')">Last name must be at least 2 characters</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email">
+            <mat-error *ngIf="email?.hasError('required')">Email is required</mat-error>
+            <mat-error *ngIf="email?.hasError('email')">Please enter a valid email</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phoneNumber">
+            <mat-error *ngIf="phoneNumber?.hasError('required')">Phone number is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Employee Number</mat-label>
+            <input matInput formControlName="employeeNumber" placeholder="EMP12345">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Work Information -->
+      <div class="form-section">
+        <h3>Work Information</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Role</mat-label>
+            <mat-select formControlName="role">
+              <mat-option *ngFor="let role of roles" [value]="role.value">
+                {{role.label}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="role?.hasError('required')">Role is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="department">
+              <mat-option *ngFor="let dept of departments" [value]="dept">
+                {{dept}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="department?.hasError('required')">Department is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Position</mat-label>
+            <mat-select formControlName="position">
+              <mat-option *ngFor="let pos of positions" [value]="pos">
+                {{pos}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="position?.hasError('required')">Position is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Salary</mat-label>
+            <input matInput type="number" formControlName="salary">
+            <span matSuffix>$</span>
+            <mat-error *ngIf="salary?.hasError('required')">Salary is required</mat-error>
+            <mat-error *ngIf="salary?.hasError('min')">Salary must be a positive number</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Account Status -->
+        <div class="form-row">
+          <mat-slide-toggle formControlName="enabled" class="status-toggle">
+            Account Enabled
+          </mat-slide-toggle>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-button (click)="onCancel()">
+      <mat-icon>close</mat-icon>
+      Cancel
+    </button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="editForm.invalid">
+      <mat-icon>save</mat-icon>
+      Save Changes
+    </button>
+  </div>
+</div>

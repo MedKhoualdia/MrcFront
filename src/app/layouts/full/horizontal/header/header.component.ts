@@ -1,8 +1,11 @@
-import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { Component, Output, EventEmitter, Input, OnInit } from '@angular/core';
 import { CoreService } from 'src/app/services/core.service';
 import { MatDialog } from '@angular/material/dialog';
 import { navItems } from '../../vertical/sidebar/sidebar-data';
+import { NavigationService } from 'src/app/services/navigation.service';
 import { TranslateService } from '@ngx-translate/core';
+import { AuthService } from 'src/app/services/auth.service';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { TablerIconsModule } from 'angular-tabler-icons';
 import { MaterialModule } from 'src/app/material.module';
@@ -87,9 +90,58 @@ export class AppHorizontalHeaderComponent {
   constructor(
     private vsidenav: CoreService,
     public dialog: MatDialog,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private authService: AuthService,
+    private sanitizer: DomSanitizer
   ) {
     translate.setDefaultLang('en');
+  }
+
+  // current user profile loaded from /user/me
+  me: any = null;
+
+  ngOnInit(): void {
+    this.loadMe();
+  }
+
+  private loadMe(): void {
+    this.authService.getMe().subscribe({
+      next: (u) => {
+        this.me = u || null;
+        console.debug('Loaded /user/me (horizontal header):', this.me);
+        // if we have a profile image base64 only, nothing else to do
+      },
+      error: (err) => {
+        // silent - keep defaults
+        console.error('Failed to load /user/me', err);
+      }
+    });
+  }
+
+  // Helper to get profile image URL (handles raw base64 or full URL)
+  getProfileImageUrl(profileImage?: string, profileImageBase64?: string): SafeUrl | string {
+    const img = profileImage || profileImageBase64 || (this.me && (this.me.profileImage || this.me.profileImageBase64));
+    if (!img) return '/assets/images/profile/user-1.jpg';
+    let s = String(img || '').trim();
+    s = s.replace(/\s+/g, '');
+
+    if (s.startsWith('data:image')) {
+      console.debug('Profile image is a data URL (horizontal):', s.substring(0, 80));
+      return this.sanitizer.bypassSecurityTrustUrl(s);
+    }
+
+    const isJpegBase64 = s.startsWith('/9j/') || s.startsWith('\u00ff\u00d8') || s.startsWith('ffd8');
+    const isPngBase64 = s.startsWith('iVBORw0KGgo');
+
+    if (isJpegBase64 || isPngBase64 || /^[A-Za-z0-9+/=]+$/.test(s.slice(0, 40))) {
+      const mime = isPngBase64 ? 'image/png' : 'image/jpeg';
+      const dataUrl = `data:${mime};base64,${s}`;
+      console.debug('Built data URL for profile image (horizontal), mime=', mime, ' snippet=', dataUrl.substring(0, 80));
+      return this.sanitizer.bypassSecurityTrustUrl(dataUrl);
+    }
+
+    console.debug('Using image URL (horizontal):', s);
+    return s;
   }
 
   openDialog() {
@@ -273,9 +325,17 @@ export class AppHorizontalHeaderComponent {
 })
 export class AppHorizontalSearchDialogComponent {
   searchText: string = '';
-  navItems = navItems;
+  navItems: any[] = [];
+  navItemsData: any[] = [];
 
-  navItemsData = navItems.filter((navitem) => navitem.displayName);
+  constructor(private navigationService: NavigationService) {
+    try {
+      this.navItems = this.navigationService.getMenuItems();
+    } catch (err) {
+      this.navItems = navItems as any[];
+    }
+    this.navItemsData = this.navItems.filter((navitem) => navitem.displayName);
+  }
 
   // filtered = this.navItemsData.find((obj) => {
   //   return obj.displayName == this.searchinput;

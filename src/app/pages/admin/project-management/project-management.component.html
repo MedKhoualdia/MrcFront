@@ -1,0 +1,307 @@
+<mat-card class="project-management-container">
+  <mat-card-header>
+    <mat-card-title>Project Management</mat-card-title>
+    <mat-card-subtitle>Manage clients, projects, and employee assignments</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <!-- Tab Navigation -->
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" (selectedTabChange)="onTabChange($event.index)">
+      
+      <!-- Client Management Tab -->
+      <mat-tab label="Clients">
+        <div class="tab-content">
+          
+          <!-- Create Client Form -->
+          <mat-card class="form-card">
+            <mat-card-title>Create New Client</mat-card-title>
+            <form [formGroup]="clientForm" (ngSubmit)="createClient()" class="client-form">
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Client Name</mat-label>
+                  <input matInput formControlName="name" placeholder="e.g., John Doe / ABC Corporation">
+                  <mat-error>{{ getErrorMessage(clientForm, 'name') }}</mat-error>
+                </mat-form-field>
+              </div>
+              
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Email</mat-label>
+                  <input matInput type="email" formControlName="email" placeholder="client@company.com">
+                  <mat-error>{{ getErrorMessage(clientForm, 'email') }}</mat-error>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Phone Number</mat-label>
+                  <input matInput formControlName="phoneNumber" placeholder="+1234567890">
+                  <mat-error>{{ getErrorMessage(clientForm, 'phoneNumber') }}</mat-error>
+                </mat-form-field>
+              </div>
+              
+              <div class="form-actions">
+                <button mat-raised-button color="primary" type="submit" [disabled]="!clientForm.valid">
+                  <mat-icon>add</mat-icon>
+                  Create Client
+                </button>
+              </div>
+            </form>
+          </mat-card>
+
+          <!-- Clients List -->
+          <mat-card class="data-card">
+            <mat-card-title>Existing Clients</mat-card-title>
+            <div class="loading-container" *ngIf="isLoadingClients">
+              <mat-spinner diameter="50"></mat-spinner>
+            </div>
+            <div class="clients-grid" *ngIf="!isLoadingClients">
+              <mat-card *ngFor="let client of (clients || [])" class="client-card">
+                <mat-card-content>
+                  <h3>{{ client.name }}</h3>
+                  <p><mat-icon>email</mat-icon> {{ client.email }}</p>
+                  <p><mat-icon>phone</mat-icon> {{ client.phoneNumber }}</p>
+                  <p><mat-icon>work</mat-icon> {{ client.projectCount || 0 }} projects</p>
+                </mat-card-content>
+              </mat-card>
+            </div>
+            <div *ngIf="!isLoadingClients && clients.length === 0" class="empty-state">
+              <mat-icon>business</mat-icon>
+              <p>No clients found. Create your first client above.</p>
+            </div>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <!-- Project Management Tab -->
+      <mat-tab label="Projects">
+        <div class="tab-content">
+          
+          <!-- Create Project Form -->
+          <mat-card class="form-card">
+            <mat-card-title>Create New Project</mat-card-title>
+            <form [formGroup]="projectForm" (ngSubmit)="createProject()" class="project-form">
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Project Name</mat-label>
+                  <input matInput formControlName="name" placeholder="e.g., Website Redesign">
+                  <mat-error>{{ getErrorMessage(projectForm, 'name') }}</mat-error>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Client</mat-label>
+                  <mat-select formControlName="clientId">
+                    <mat-option *ngFor="let client of (clients || [])" [value]="client.id">
+                      {{ client.name }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error>{{ getErrorMessage(projectForm, 'clientId') }}</mat-error>
+                </mat-form-field>
+              </div>
+              
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Description</mat-label>
+                  <textarea matInput formControlName="description" rows="3" placeholder="Project description..."></textarea>
+                  <mat-error>{{ getErrorMessage(projectForm, 'description') }}</mat-error>
+                </mat-form-field>
+              </div>
+              
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="third-width">
+                  <mat-label>Start Date</mat-label>
+                  <input matInput [matDatepicker]="createStartPicker" formControlName="startDate" />
+                  <mat-datepicker-toggle matSuffix [for]="createStartPicker"></mat-datepicker-toggle>
+                  <mat-datepicker #createStartPicker></mat-datepicker>
+                  <mat-error>{{ getErrorMessage(projectForm, 'startDate') }}</mat-error>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="third-width">
+                  <mat-label>End Date</mat-label>
+                  <input matInput [matDatepicker]="createEndPicker" formControlName="endDate" />
+                  <mat-datepicker-toggle matSuffix [for]="createEndPicker"></mat-datepicker-toggle>
+                  <mat-datepicker #createEndPicker></mat-datepicker>
+                  <mat-error>{{ getErrorMessage(projectForm, 'endDate') }}</mat-error>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="third-width">
+                  <mat-label>Status</mat-label>
+                  <mat-select formControlName="status">
+                    <mat-option *ngFor="let status of projectStatusOptions" [value]="status">
+                      {{ status.replace('_', ' ') }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error>{{ getErrorMessage(projectForm, 'status') }}</mat-error>
+                </mat-form-field>
+              </div>
+              
+              <div class="form-actions">
+                <button mat-raised-button color="primary" type="submit" [disabled]="!projectForm.valid">
+                  <mat-icon>add</mat-icon>
+                  Create Project
+                </button>
+              </div>
+            </form>
+          </mat-card>
+
+          <!-- Projects List -->
+          <mat-card class="data-card">
+            <mat-card-title>Existing Projects</mat-card-title>
+            <div class="loading-container" *ngIf="isLoadingProjects">
+              <mat-spinner diameter="50"></mat-spinner>
+            </div>
+            <div class="projects-grid" *ngIf="!isLoadingProjects">
+              <mat-card *ngFor="let project of (projects || [])" class="project-card">
+                <mat-card-header>
+                  <mat-card-title>{{ project.name }}</mat-card-title>
+                  <mat-card-subtitle>{{ project.clientName }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                  <p class="project-description">{{ project.description }}</p>
+                  <div class="project-details">
+                    <p><mat-icon>event</mat-icon> {{ project.startDate | date }} - {{ project.endDate | date }}</p>
+                    <p>
+                      <mat-chip [color]="getStatusColor(project.status)" selected>
+                        {{ project.status?.replace('_', ' ') }}
+                      </mat-chip>
+                    </p>
+                    <p><mat-icon>group</mat-icon> {{ project.assignedEmployees?.length || 0 }} employees assigned</p>
+                  </div>
+                  
+                  <!-- Assigned Employees -->
+                  <div class="assigned-employees" *ngIf="project.assignedEmployees && project.assignedEmployees.length > 0">
+                    <h4>Assigned Employees:</h4>
+                    <mat-chip-listbox>
+                      <mat-chip-option *ngFor="let employee of project.assignedEmployees" 
+                                       [removable]="true" 
+                                       (removed)="removeEmployeeFromProject(project, employee)">
+                        {{ employee.firstName }} {{ employee.lastName }}
+                        <mat-icon matChipRemove>cancel</mat-icon>
+                      </mat-chip-option>
+                    </mat-chip-listbox>
+                  </div>
+                </mat-card-content>
+                <mat-card-actions>
+                  <button mat-button color="primary" (click)="selectProjectForAssignment(project)">
+                    <mat-icon>person_add</mat-icon>
+                    Assign Employees
+                  </button>
+                  
+                  <button mat-button color="primary" (click)="openEditDialog(project)">
+                    <mat-icon>edit</mat-icon>
+                    Edit
+                  </button>
+                  
+                  <!-- Status Update Dropdown -->
+                <!--   <mat-form-field appearance="outline" class="status-update-field">
+                    <mat-label>Update Status</mat-label>
+                    <mat-select [value]="project.status" (selectionChange)="updateProjectStatus(project, $event.value)">
+                      <mat-option *ngFor="let status of projectStatusOptions" [value]="status">
+                        {{ status.replace('_', ' ') }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field> -->
+                </mat-card-actions>
+              </mat-card>
+            </div>
+            <div *ngIf="!isLoadingProjects && projects.length === 0" class="empty-state">
+              <mat-icon>work</mat-icon>
+              <p>No projects found. Create your first project above.</p>
+            </div>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <!-- Employee Assignment Tab -->
+      <mat-tab label="Employee Assignment">
+        <div class="tab-content">
+          
+          <!-- Project Selection -->
+          <mat-card class="form-card" *ngIf="!selectedProject">
+            <mat-card-title>Select a Project for Employee Assignment</mat-card-title>
+            <div class="project-selection">
+              <mat-card *ngFor="let project of (projects || [])" 
+                        class="selectable-project-card" 
+                        (click)="selectProjectForAssignment(project)">
+                <mat-card-content>
+                  <h3>{{ project.name }}</h3>
+                  <p>{{ project.clientName }}</p>
+                  <p>{{ project.assignedEmployees?.length || 0 }} employees assigned</p>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </mat-card>
+
+          <!-- Employee Assignment Interface -->
+          <div *ngIf="selectedProject">
+            <mat-card class="assignment-card">
+              <mat-card-header>
+                <mat-card-title>Assign Employees to: {{ selectedProject.name }}</mat-card-title>
+                <mat-card-subtitle>Client: {{ selectedProject.clientName }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-actions>
+                <button mat-button (click)="selectedProject = null">
+                  <mat-icon>arrow_back</mat-icon>
+                  Back to Project Selection
+                </button>
+              </mat-card-actions>
+            </mat-card>
+
+            <mat-card class="employees-selection-card">
+              <mat-card-title>Available Employees</mat-card-title>
+              <div class="loading-container" *ngIf="isLoadingEmployees">
+                <mat-spinner diameter="50"></mat-spinner>
+              </div>
+              
+              <div class="employees-grid" *ngIf="!isLoadingEmployees">
+                <mat-card *ngFor="let employee of (employees || [])" 
+                          class="employee-card"
+                          [class.selected]="isEmployeeSelected(employee)"
+                          [class.assigned]="isEmployeeAssignedToProject(employee, selectedProject)"
+                          (click)="!isEmployeeAssignedToProject(employee, selectedProject) && toggleEmployeeSelection(employee)">
+                  <mat-card-content>
+                    <div class="employee-header">
+                      <h3>{{ employee.firstName }} {{ employee.lastName }}</h3>
+                      <mat-checkbox 
+                        *ngIf="!isEmployeeAssignedToProject(employee, selectedProject)"
+                        [checked]="isEmployeeSelected(employee)"
+                        (change)="toggleEmployeeSelection(employee)">
+                      </mat-checkbox>
+                      <mat-chip *ngIf="isEmployeeAssignedToProject(employee, selectedProject)" color="accent" selected>
+                        Already Assigned
+                      </mat-chip>
+                    </div>
+                    <p><mat-icon>email</mat-icon> {{ employee.email }}</p>
+                    <p><mat-icon>work</mat-icon> {{ employee.department }} - {{ employee.position }}</p>
+                    <p><mat-icon>badge</mat-icon> {{ employee.employeeNumber }}</p>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+
+              <div class="assignment-actions" *ngIf="selectedEmployeesForAssignment.length > 0">
+                <mat-card class="action-card">
+                  <mat-card-content>
+                    <p>{{ selectedEmployeesForAssignment.length }} employee(s) selected for assignment</p>
+                  </mat-card-content>
+                  <mat-card-actions>
+                    <button mat-raised-button color="primary" (click)="assignEmployeesToProject()">
+                      <mat-icon>group_add</mat-icon>
+                      Assign Selected Employees
+                    </button>
+                    <button mat-button (click)="selectedEmployeesForAssignment = []">
+                      Clear Selection
+                    </button>
+                  </mat-card-actions>
+                </mat-card>
+              </div>
+
+              <div *ngIf="!isLoadingEmployees && employees.length === 0" class="empty-state">
+                <mat-icon>group</mat-icon>
+                <p>No employees available for assignment.</p>
+              </div>
+            </mat-card>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </mat-card-content>
+</mat-card>

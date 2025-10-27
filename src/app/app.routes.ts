@@ -47,6 +47,21 @@ export const routes: Routes = [
           import('./pages/apps/apps.routes').then((m) => m.AppsRoutes),
       },
       {
+        path: 'admin',
+        loadChildren: () =>
+          import('./pages/admin/admin.routes').then((m) => m.AdminRoutes),
+      },
+      {
+        path: 'hr',
+        loadChildren: () =>
+          import('./pages/hr/hr.routes').then((m) => m.HRRoutes),
+      },
+      {
+        path: 'employee',
+        loadChildren: () =>
+          import('./pages/employee/employee.routes').then((m) => m.EmployeeRoutes),
+      },
+      {
         path: 'widgets',
         loadChildren: () =>
           import('./pages/widgets/widgets.routes').then((m) => m.WidgetsRoutes),

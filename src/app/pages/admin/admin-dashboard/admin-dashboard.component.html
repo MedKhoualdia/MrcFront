@@ -1,0 +1,118 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <mat-card class="header-card">
+    <mat-card-content>
+      <div class="header-content">
+        <div>
+          <h1>
+            <mat-icon>admin_panel_settings</mat-icon>
+            Admin Dashboard
+          </h1>
+          <p>Welcome back, {{currentUser?.firstName || 'Administrator'}}!</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon total-users">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{stats.totalUsers}}</h3>
+          <p>Total Users</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon active-employees">
+          <mat-icon>badge</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{stats.activeEmployees}}</h3>
+          <p>Active Employees</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon hr-users">
+          <mat-icon>work</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{stats.hrUsers}}</h3>
+          <p>HR Users</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon admin-users">
+          <mat-icon>security</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{stats.adminUsers}}</h3>
+          <p>Administrators</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Quick Actions -->
+  <mat-card class="quick-actions-card">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+      <mat-card-subtitle>Common administrative tasks</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="actions-grid">
+        <mat-card 
+          *ngFor="let action of quickActions" 
+          class="action-card" 
+          (click)="navigateTo(action.route)"
+          [class]="'action-' + action.color">
+          <mat-card-content>
+            <div class="action-icon">
+              <mat-icon>{{action.icon}}</mat-icon>
+            </div>
+            <h3>{{action.title}}</h3>
+            <p>{{action.description}}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Recent Activity (Placeholder) -->
+  <mat-card class="activity-card">
+    <mat-card-header>
+      <mat-card-title>System Overview</mat-card-title>
+      <mat-card-subtitle>Latest system information</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="activity-info">
+        <div class="info-item">
+          <mat-icon>info</mat-icon>
+          <span>System is running normally</span>
+        </div>
+        <div class="info-item">
+          <mat-icon>update</mat-icon>
+          <span>Last updated: {{getCurrentDate() | date:'medium'}}</span>
+        </div>
+        <div class="info-item">
+          <mat-icon>security</mat-icon>
+          <span>All security checks passed</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

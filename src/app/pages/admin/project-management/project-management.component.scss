@@ -1,0 +1,332 @@
+.project-management-container {
+  margin: 20px;
+  max-width: 1400px;
+}
+
+.tab-content {
+  padding: 20px 0;
+}
+
+.form-card, .data-card, .assignment-card, .employees-selection-card {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  
+  .full-width {
+    flex: 1;
+    width: 100%;
+  }
+  
+  .half-width {
+    flex: 1;
+    width: calc(50% - 8px);
+  }
+  
+  .third-width {
+    flex: 1;
+    width: calc(33.333% - 11px);
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: rgba(0, 0, 0, 0.6);
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+// Client Cards
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  
+  .client-card {
+    transition: transform 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    mat-card-content {
+      h3 {
+        margin: 0 0 12px 0;
+        color: #1976d2;
+      }
+      
+      p {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+        
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          color: rgba(0, 0, 0, 0.6);
+        }
+      }
+    }
+  }
+}
+
+// Project Cards
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 16px;
+  
+  .project-card {
+    transition: transform 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .project-description {
+      margin: 12px 0;
+      color: rgba(0, 0, 0, 0.7);
+    }
+    
+    .project-details {
+      p {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+        
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          color: rgba(0, 0, 0, 0.6);
+        }
+      }
+    }
+    
+    .assigned-employees {
+      margin-top: 16px;
+      
+      h4 {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(0, 0, 0, 0.7);
+      }
+      
+      mat-chip-listbox {
+        mat-chip-option {
+          margin: 2px;
+        }
+      }
+    }
+    
+    mat-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      
+      .status-update-field {
+        min-width: 160px;
+        margin-bottom: 0;
+        
+        ::ng-deep .mat-mdc-form-field-wrapper {
+          padding-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+// Project Selection
+.project-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  
+  .selectable-project-card {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      background-color: rgba(25, 118, 210, 0.04);
+    }
+    
+    mat-card-content {
+      h3 {
+        margin: 0 0 8px 0;
+        color: #1976d2;
+      }
+      
+      p {
+        margin: 4px 0;
+        color: rgba(0, 0, 0, 0.7);
+      }
+    }
+  }
+}
+
+// Employee Cards
+.employees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+  
+  .employee-card {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border: 2px solid transparent;
+    
+    &.selected {
+      border-color: #1976d2;
+      background-color: rgba(25, 118, 210, 0.04);
+    }
+    
+    &.assigned {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    
+    &:not(.assigned):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+    
+    .employee-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      
+      h3 {
+        margin: 0;
+        color: #1976d2;
+        flex: 1;
+      }
+    }
+    
+    mat-card-content {
+      p {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+        
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+          color: rgba(0, 0, 0, 0.6);
+        }
+      }
+    }
+  }
+}
+
+.assignment-actions {
+  position: sticky;
+  bottom: 20px;
+  z-index: 10;
+  
+  .action-card {
+    background-color: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    
+    mat-card-content {
+      p {
+        margin: 0;
+        font-weight: 500;
+        color: #1976d2;
+      }
+    }
+    
+    mat-card-actions {
+      display: flex;
+      gap: 12px;
+      
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .project-management-container {
+    margin: 10px;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    
+    .half-width,
+    .third-width {
+      width: 100%;
+    }
+  }
+  
+  .clients-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .employees-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .employees-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .project-selection {
+    grid-template-columns: 1fr;
+  }
+}
