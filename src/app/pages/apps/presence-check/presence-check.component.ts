@@ -6,6 +6,8 @@ import { PresenceService } from '../../../services/presence.service';
 import { BiometricService } from '../../../services/biometric.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PresenceScanResponse, PresenceStatusResponse } from '../../../models/presence.model';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 @Component({
   selector: 'app-presence-check',
@@ -98,7 +100,18 @@ export class PresenceCheckComponent implements OnInit {
     console.log('Image Length:', this.biometricData.length);
     console.log('=============================');
 
-    this.presenceService.scanFace(employeeId, this.biometricData).subscribe({
+    this.presenceService.scanFace(employeeId, this.biometricData).pipe(
+      catchError((error: any) => {
+        if (error.status === 401) {
+          // Handle authentication errors locally without logging out
+          this.showError('Face verification failed - please try again');
+          this.isLoading = false;
+          this.showScanResult = false;
+          return throwError(() => new Error('Face verification failed'));
+        }
+        return throwError(() => error);
+      })
+    ).subscribe({
       next: (response: PresenceScanResponse) => {
         console.log('=== PRESENCE SCAN RESPONSE ===');
         console.log('Success:', response.success);
@@ -143,7 +156,18 @@ export class PresenceCheckComponent implements OnInit {
     console.log('GET /api/presence/status/' + employeeId);
     console.log('===============================');
 
-    this.presenceService.getPresenceStatusByEmployeeNumber(employeeId).subscribe({
+    this.presenceService.getPresenceStatusByEmployeeNumber(employeeId).pipe(
+      catchError((error: any) => {
+        if (error.status === 401) {
+          // Handle authentication errors locally without logging out
+          this.showError('Failed to get status - please try again');
+          this.isLoading = false;
+          this.showStatusResult = false;
+          return throwError(() => new Error('Status check failed'));
+        }
+        return throwError(() => error);
+      })
+    ).subscribe({
       next: (response: PresenceStatusResponse) => {
         console.log('=== PRESENCE STATUS RESPONSE ===');
         console.log('Employee:', response.employeeName);

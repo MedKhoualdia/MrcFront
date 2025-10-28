@@ -37,9 +37,15 @@ export class NavigationService {
             roles: [UserRole.ADMIN]
           },
           {
-            displayName: 'User Management',
-            iconName: 'users',
-            route: '/admin/user-management',
+            displayName: 'Employee Management',
+            iconName: 'users-group',
+            route: '/admin/employee-management',
+            roles: [UserRole.ADMIN]
+          },
+          {
+            displayName: 'Project Management',
+            iconName: 'briefcase',
+            route: '/admin/project-management',
             roles: [UserRole.ADMIN]
           }
         ]
@@ -49,12 +55,12 @@ export class NavigationService {
         iconName: 'briefcase',
         roles: [UserRole.ADMIN, UserRole.HR_MANAGER],
         children: [
-          {
+         /*  {
             displayName: 'HR Dashboard',
             iconName: 'chart-bar',
             route: '/hr/dashboard',
             roles: [UserRole.ADMIN, UserRole.HR_MANAGER]
-          },
+          }, */
           {
             displayName: 'CV Search',
             iconName: 'file-search',
@@ -74,12 +80,12 @@ export class NavigationService {
         iconName: 'user-circle',
         roles: [UserRole.ADMIN, UserRole.EMPLOYEE],
         children: [
-          {
+         /*  {
             displayName: 'Dashboard',
             iconName: 'layout-dashboard',
             route: '/employee/dashboard',
             roles: [UserRole.ADMIN, UserRole.EMPLOYEE]
-          },
+          }, */
           {
             displayName: 'Reclamation',
             iconName: 'alert-circle',
